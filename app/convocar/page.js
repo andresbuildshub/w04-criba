@@ -10,17 +10,21 @@ export default function Convocar() {
   const [web, setWeb] = useState('')
   const [res, setRes] = useState(null)
   const [err, setErr] = useState(null)
+  const [creando, setCreando] = useState(false) // semana 16: medí 27.5 s en una creación justo después de un deploy; sin aviso, el socio toca dos veces
   const [copiado, setCopiado] = useState(false)
   const [eleccion, setEleccion] = useState(null) // null | 'todas' | 'ninguna'  (semana 14: aviso con precio y "a ninguna" del mismo tamaño)
   function elegir(x) { setEleccion(x); registrar(x === 'todas' ? 'convocar_a_todas' : 'convocar_a_ninguna', 'convocar') }
   useEffect(() => { registrar('convocar_abierto', 'convocar') }, [])
 
   async function crear(e) {
-    e.preventDefault(); setErr(null)
-    const r = await fetch('/api/convocar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ despacho, web }) })
-    const j = await r.json()
-    if (!r.ok) { setErr(j.error || 'No se pudo crear el enlace.'); return }
-    setRes(j); registrar('convocatoria_creada', 'convocar')
+    e.preventDefault(); if (creando) return; setErr(null); setCreando(true)
+    try {
+      const r = await fetch('/api/convocar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ despacho, web }) })
+      const j = await r.json()
+      if (!r.ok) { setErr(j.error || 'No se pudo crear el enlace.'); return }
+      setRes(j); registrar('convocatoria_creada', 'convocar')
+    } catch { setErr('No se pudo crear el enlace: revise su señal y vuelva a intentar. Si no apareció ningún enlace, no se creó nada.') }
+    finally { setCreando(false) }
   }
   // Lo que el despacho le manda a la finalista. Vive en lib/piezas.js y pasa la misma prueba que las piezas (semana 15).
   const texto = res ? invitacion(res.enlace) : ''
@@ -63,7 +67,7 @@ export default function Convocar() {
             <p className="text-xs text-neutral-400">Solo el nombre del negocio. No ponga correo ni teléfono: no los pedimos ni los guardamos.</p>
           </div>
           <input type="text" name="web" value={web} onChange={e => setWeb(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button type="submit" disabled={despacho.trim().length < 2} className="rounded-xl bg-amber-300 px-5 py-3 font-semibold text-neutral-950 disabled:opacity-40">Crear el enlace de un solo uso</button>
+          <button type="submit" disabled={despacho.trim().length < 2 || creando} className="rounded-xl bg-amber-300 px-5 py-3 font-semibold text-neutral-950 disabled:opacity-40">{creando ? 'Creando el enlace… (a veces tarda hasta 30 segundos)' : 'Crear el enlace de un solo uso'}</button>
           {err && <p className="text-rose-300">{err}</p>}
         </form>
       ) : (

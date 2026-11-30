@@ -70,6 +70,7 @@ const sinScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= 
   const r2 = await p.request.post(base + '/api/convocar', { data: { despacho: 'Despacho Recarga' } }); const j2 = await r2.json();
   const url2 = j2.enlace.replace('https://w04-criba.vercel.app', base);
   await p.goto(url2); await p.waitForLoadState('networkidle');
+  await p.getByRole('button', { name: /Empezar mis 60 minutos/ }).click(); await p.getByLabel('Marcar F-77812 como mal clasificado').first().waitFor(); // semana 16: el GET ya no abre
   await p.getByLabel('Marcar F-77812 como mal clasificado').first().check(); await p.fill('#mensaje', 'BORRADOR-E2E a medias'); await p.waitForTimeout(300);
   await p.goto(url2); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
   ok(await p.getByLabel('Marcar F-77812 como mal clasificado').first().isChecked() && (await p.inputValue('#mensaje')) === 'BORRADOR-E2E a medias', 'recargar el enlace dentro de los 60 min: conserva lo marcado y lo escrito (en su teléfono)');
@@ -81,6 +82,7 @@ const sinScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= 
   // 7. /verificar con una entrega real del flujo: sin minutos, nombra el folio de más
   const url = j.enlace.replace('https://w04-criba.vercel.app', base);
   await p.goto(url); await p.waitForLoadState('networkidle');
+  await p.getByRole('button', { name: /Empezar mis 60 minutos/ }).click(); await p.getByLabel('Marcar F-77812 como mal clasificado').first().waitFor(); // semana 16
   for (const f of ['F-77812', 'R-2201', 'C-1180', 'T-9001']) await p.getByLabel(`Marcar ${f} como mal clasificado`).first().check();
   await p.fill('#mensaje', 'Hola Don Julio, revisé las facturas de agosto. La gasolina se pagó en efectivo y así no se deduce; favor de pagar con tarjeta. La comida del restaurante solo es deducible al 8.5. La laptop es activo fijo y hay que depreciarla. Le pido que me confirme para hacer los ajustes.');
   await p.selectOption('#asistencia', 'consulte_fuentes'); await p.click('text=Calificar mi revisión'); await p.waitForSelector('pre');
