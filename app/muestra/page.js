@@ -17,7 +17,7 @@ export default async function Page({ searchParams }) {
   if (q?.conv) {
     const c = await leerConvocatoria(q.conv)
     const e = estado(c)
-    if (e.ok && !c.abierta) return <Empezar id={c.id} despacho={c.despacho} minutos={VENTANA_MIN} expira={horaMX(c.expira)} />
+    if (e.ok && !c.abierta) return <Empezar id={c.id} despacho={c.despacho} minutos={VENTANA_MIN} expira={horaMX(c.expira)} expiraISO={c.expira} />
     if (!e.ok) {
       const razon = { no_existe: 'Este enlace no existe o está mal copiado.', ya_entregada: 'Este enlace ya se usó: la muestra ya fue entregada.', caducada: 'Este enlace caducó (24 horas sin empezar).', ventana_cerrada: `Los ${VENTANA_MIN} minutos de este enlace ya terminaron.` }[e.motivo]
       return (
@@ -25,7 +25,8 @@ export default async function Page({ searchParams }) {
           <h1 className="text-3xl font-bold">No se puede abrir esta muestra</h1>
           <p className="text-neutral-300">{razon} Si solo quiere practicar, la <Link href="/muestra" className="underline">muestra libre</Link> sigue abierta (esa no se registra).</p>
           {e.motivo !== 'ya_entregada' && <div className="rounded-xl border border-neutral-700 p-4 text-neutral-300">
-            <p>Si algo falló (la señal, el teléfono o este sitio), no es una falta suya y el despacho no lo ve como una. Puede mandarle esto:</p>
+            <p>Lo que alcanzó a marcar no se envió: el despacho solo ve que no hubo entrega, y su pantalla le dice que eso no dice nada de usted.</p>
+            <p className="mt-2">Si algo falló (la señal, el teléfono o este sitio), no es una falta suya y el despacho no lo ve como una. Puede mandarle esto:</p>
             <p className="mt-2 rounded-lg bg-neutral-900 p-3 font-mono text-sm text-neutral-100">«Se me cerró la muestra antes de entregar. ¿Me puede abrir otro enlace?»</p>
             <p className="mt-2 text-sm">Abrirle otro no le cuesta nada al despacho.</p>
           </div>}

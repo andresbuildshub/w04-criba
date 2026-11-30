@@ -10,7 +10,7 @@ export default function Pricing() {
       <Evento evento="pricing_visto" pantalla="pricing" />
       <header className="space-y-3">
         <p className="text-sm uppercase tracking-widest text-amber-300">Precios · paga el despacho que abre la ventana</p>
-        <h1 className="text-3xl font-bold sm:text-4xl">La primera candidata de cada vacante es gratis. Para probar a todas sus finalistas, MX$490.</h1>
+        <h1 className="text-3xl font-bold sm:text-4xl">La primera ventana entregada de cada vacante es gratis. Para probar a todas sus finalistas, MX$490.</h1>
         <p className="max-w-2xl text-neutral-300">Usted paga por <b>abrir ventanas registradas</b> (enlaces de un solo uso para que sus finalistas hagan la muestra), no por datos de nadie. <b>La candidata nunca paga</b>: ni por la muestra ni por su constancia.</p>
       </header>
 

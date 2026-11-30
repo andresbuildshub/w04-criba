@@ -1,9 +1,12 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // Semana 16 (F1): pantalla antes de los 60 minutos. Sin facturas: lo que se ve aquí no gasta nada.
-export default function Empezar({ id, despacho, minutos, expira }) {
+export default function Empezar({ id, despacho, minutos, expira, expiraISO }) {
   const [estado, setEstado] = useState('')
+  // Semana 16 (persona sintética, finalista r2, Mexicali): "hora del centro" no es su hora → la fecha límite en la hora de SU teléfono.
+  const [limite, setLimite] = useState(`${expira} (hora del centro)`)
+  useEffect(() => { try { setLimite(`${new Date(expiraISO).toLocaleString('es-MX', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' })} (hora de su teléfono)`) } catch {} }, [expiraISO])
   async function empezar() {
     setEstado('abriendo')
     try {
@@ -21,7 +24,7 @@ export default function Empezar({ id, despacho, minutos, expira }) {
         <li>Hágala en un solo aparato y con una hora libre de corrido. Si se le cierra la página, vuelva a abrir este mismo enlace desde el mismo lugar (si lo abrió desde WhatsApp, desde WhatsApp): lo que llevaba marcado sigue guardado en ese aparato y ese navegador.</li>
         <li>Puede usar leyes, apuntes o una IA. Al final se declara, sin castigo.</li>
         <li>No escriba su nombre en el mensaje al cliente del ejercicio: ese texto se guarda tal cual.</li>
-        <li>Si ahora no puede, no toque nada. El enlace sirve para empezar hasta el {expira}.</li>
+        <li>Si ahora no puede, no toque nada. El enlace sirve para empezar hasta el {limite}.</li>
       </ul>
       <button type="button" onClick={empezar} disabled={estado === 'abriendo'} className="w-full rounded-xl bg-amber-300 px-4 py-4 text-lg font-semibold text-neutral-950 disabled:opacity-60">
         {estado === 'abriendo' ? 'Abriendo…' : `Empezar mis ${minutos} minutos`}
