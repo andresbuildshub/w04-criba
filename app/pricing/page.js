@@ -21,7 +21,7 @@ export default function Pricing() {
             <p className="mt-1 text-3xl font-bold">{t.precio === 0 ? 'MX$0' : `MX$${t.precio.toLocaleString('es-MX')}`}</p>
             <p className="text-sm text-neutral-400">{t.unidad}</p>
             <p className="mt-3 text-sm text-neutral-200">{t.para}</p>
-            <ul className="mt-3 space-y-1 text-sm text-neutral-300">{t.incluye.map(i => <li key={i}>• {i}</li>)}</ul>
+            <ul className="mt-3 space-y-1 text-sm text-neutral-300">{t.incluye.map(i => <li key={i.t}>• {i.t}{i.estado === 'todavía no' && <span className="ml-1 rounded bg-neutral-800 px-1.5 py-0.5 text-xs text-amber-200">todavía no existe</span>}</li>)}</ul>
             <p className="mt-auto pt-4 text-xs text-neutral-400">{t.porque}</p>
           </article>
         ))}
@@ -53,7 +53,7 @@ export default function Pricing() {
       <section className="rounded-2xl border border-neutral-800 p-5">
         <h2 className="font-semibold">Contra qué se compara</h2>
         <p className="mt-2 text-sm text-neutral-300">Hoy usted se entera de si una auxiliar sirve en el <b>periodo de prueba</b>: un mes de sueldo y cargas (≈ {fmt(costoMala())}), más lo que cueste si el error llega a un cliente. Probar a sus finalistas antes de contratar: <b>MX$490 por la vacante</b>, y la primera, gratis.</p>
-        <p className="mt-2 text-xs text-neutral-500">Las cuentas completas, con lo que está medido y lo que todavía no sé, están en el <Link href="/about" className="underline">memo</Link> y en el <Link href="/simulador" className="underline">simulador</Link>.</p>
+        <p className="mt-2 text-xs text-neutral-400">Las cuentas completas, con lo que está medido y lo que todavía no sé, están en el <Link href="/about" className="underline">memo</Link> y en el <Link href="/simulador" className="underline">simulador</Link>.</p>
       </section>
     </div>
   )

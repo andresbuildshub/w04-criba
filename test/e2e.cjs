@@ -46,8 +46,12 @@ if (process.argv.includes('--conv')) (async () => {
   ok(r.status() === 201 && /\/muestra\?conv=[A-Z2-9]{10}$/.test(j.enlace), 'POST /api/convocar → enlace de un solo uso');
   const rb = await p.request.post(base + '/api/convocar', { data: { despacho: 'x@y.com' } }); ok(rb.status() === 400, 'despacho con correo → 400');
   const url = j.enlace.replace('https://w04-criba.vercel.app', base);
-  await p.goto(url); ok(await p.locator('text=Muestra abierta por Despacho E2E').count() === 1, 'la candidata ve la ventana abierta (60 min)');
-  const est = await (await p.request.get(base + '/api/convocar?id=' + j.id)).json(); ok(Boolean(est.abierta) && !est.entregada, 'primer acceso abre la ventana');
+  // Semana 16: este check decía "primer acceso abre la ventana": el bug F1 estaba escrito como comportamiento esperado.
+  await p.goto(url);
+  const est0 = await (await p.request.get(base + '/api/convocar?id=' + j.id)).json(); ok(est0.abierta === null, 'abrir el enlace (GET) NO abre la ventana (semana 16)');
+  await p.getByRole('button', { name: /Empezar mis 60 minutos/ }).click(); await p.getByLabel('Marcar F-77812 como mal clasificado').first().waitFor();
+  ok(await p.locator('text=Muestra abierta por Despacho E2E').count() === 1, 'al tocar Empezar, la candidata ve la ventana abierta (60 min)');
+  const est = await (await p.request.get(base + '/api/convocar?id=' + j.id)).json(); ok(Boolean(est.abierta) && !est.entregada, 'Empezar abre la ventana');
   for (const f of ['F-77812','R-2201','C-1180','T-9001']) await p.getByLabel(`Marcar ${f} como mal clasificado`).first().check();
   await p.fill('#mensaje', 'Hola Don Julio, revisé las facturas de agosto y encontré cuatro cosas que corregir. La gasolina se pagó en efectivo y así no se deduce; favor de pagar combustible con tarjeta. La comida del restaurante no es deducible al cien por ciento, solo al 8.5. La laptop es un activo fijo, no un gasto; hay que reclasificarla y depreciar. Le pido que me confirme para hacer los ajustes.');
   await p.selectOption('#asistencia', 'consulte_fuentes'); await p.click('text=Calificar mi revisión'); await p.waitForSelector('pre');

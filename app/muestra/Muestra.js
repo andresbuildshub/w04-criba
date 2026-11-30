@@ -32,7 +32,7 @@ export default function Muestra({ cfdis, cliente, version, ventana }) {
     setCargando(true); setRes(null)
     try {
       const r = await fetch('/api/calificar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ seleccion: [...sel], mensaje, asistencia, conv: ventana?.id || null }) })
-      const j = await r.json(); setRes(j); registrar('muestra_calificada', 'muestra'); if (clave && j.registrado) try { localStorage.removeItem(clave) } catch {}
+      const j = await r.json(); setRes(j); registrar('muestra_calificada', 'muestra'); if (j.registrado) registrar('intento_registrado', 'muestra'); if (clave && j.registrado) try { localStorage.removeItem(clave) } catch {}
     } finally { setCargando(false) }
   }
   async function copiar() { try { await navigator.clipboard.writeText(res.constancia); registrar('constancia_copiada', 'muestra'); setCopiado(true); setTimeout(() => setCopiado(false), 2000) } catch {} }
@@ -62,11 +62,11 @@ export default function Muestra({ cfdis, cliente, version, ventana }) {
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3"><span className="font-mono font-semibold">{c.folio}</span><span className="text-neutral-400">{c.fecha}</span><span className="font-semibold">{mxn(c.monto)}</span></div>
                 <div>{c.emisor}</div>
-                <div className="font-mono text-xs text-neutral-500">{c.rfc_emisor} → {c.rfc_receptor}</div>
+                <div className="font-mono text-xs text-neutral-400">{c.rfc_emisor} → {c.rfc_receptor}</div>
                 <div className="text-neutral-300">{c.concepto}</div>
                 <div className="text-xs text-neutral-400">Pago: {c.metodo} · {c.forma}</div>
-                <div className="rounded-lg bg-neutral-900 p-2"><span className="text-xs uppercase text-neutral-500">El agente dijo: </span><span className={c.agente.deducible === 'Sí' ? 'text-emerald-300' : 'text-rose-300'}>{c.agente.deducible}</span> · {c.agente.categoria}{c.agente.nota && <div className="text-xs text-neutral-500">{c.agente.nota}</div>}</div>
-                <div className="text-xs text-neutral-500">{sel.has(c.id) ? 'Marcado como MAL clasificado' : 'Toca la casilla si está mal clasificado'}</div>
+                <div className="rounded-lg bg-neutral-900 p-2"><span className="text-xs uppercase text-neutral-400">El agente dijo: </span><span className={c.agente.deducible === 'Sí' ? 'text-emerald-300' : 'text-rose-300'}>{c.agente.deducible}</span> · {c.agente.categoria}{c.agente.nota && <div className="text-xs text-neutral-400">{c.agente.nota}</div>}</div>
+                <div className="text-xs text-neutral-400">{sel.has(c.id) ? 'Marcado como MAL clasificado' : 'Toca la casilla si está mal clasificado'}</div>
               </div>
             </label>
           </li>
@@ -82,12 +82,12 @@ export default function Muestra({ cfdis, cliente, version, ventana }) {
             {cfdis.map(c => (
               <tr key={c.id} className={`border-t border-neutral-800 ${sel.has(c.id) ? 'bg-amber-300/10' : ''}`}>
                 <td className="p-3"><input type="checkbox" aria-label={`Marcar ${c.folio} como mal clasificado`} checked={sel.has(c.id)} onChange={() => toggle(c.id)} className="h-5 w-5 accent-amber-300" /></td>
-                <td className="p-3 whitespace-nowrap"><div className="font-mono">{c.folio}</div><div className="text-neutral-500">{c.fecha}</div></td>
-                <td className="p-3"><div>{c.emisor}</div><div className="font-mono text-xs text-neutral-500">{c.rfc_emisor} → {c.rfc_receptor}</div></td>
+                <td className="p-3 whitespace-nowrap"><div className="font-mono">{c.folio}</div><div className="text-neutral-400">{c.fecha}</div></td>
+                <td className="p-3"><div>{c.emisor}</div><div className="font-mono text-xs text-neutral-400">{c.rfc_emisor} → {c.rfc_receptor}</div></td>
                 <td className="p-3">{c.concepto}</td>
                 <td className="p-3 text-right whitespace-nowrap">{mxn(c.monto)}</td>
                 <td className="p-3 whitespace-nowrap text-neutral-400">{c.metodo} · {c.forma}</td>
-                <td className="p-3"><div><span className={c.agente.deducible === 'Sí' ? 'text-emerald-300' : 'text-rose-300'}>{c.agente.deducible}</span> · {c.agente.categoria}</div>{c.agente.nota && <div className="text-xs text-neutral-500">{c.agente.nota}</div>}</td>
+                <td className="p-3"><div><span className={c.agente.deducible === 'Sí' ? 'text-emerald-300' : 'text-rose-300'}>{c.agente.deducible}</span> · {c.agente.categoria}</div>{c.agente.nota && <div className="text-xs text-neutral-400">{c.agente.nota}</div>}</td>
               </tr>
             ))}
           </tbody>
@@ -108,7 +108,7 @@ export default function Muestra({ cfdis, cliente, version, ventana }) {
             <option value="consulte_fuentes">consulté leyes o apuntes</option>
             <option value="use_ia">usé una IA</option>
           </select>
-          <span className="text-xs text-neutral-500">(se imprime en la constancia; no se verifica ni se castiga)</span>
+          <span className="text-xs text-neutral-400">(se imprime en la constancia; no se verifica ni se castiga)</span>
         </div>
         <button onClick={calificar} disabled={cargando || sel.size === 0 || !asistencia} className="rounded-xl bg-amber-300 px-5 py-3 font-semibold text-neutral-950 disabled:opacity-40">
           {cargando ? 'Calificando…' : 'Calificar mi revisión'}
@@ -130,7 +130,7 @@ export default function Muestra({ cfdis, cliente, version, ventana }) {
                 <li key={d.id} className="rounded-lg border border-neutral-800 p-3">
                   <div className="font-mono">{d.encontrado ? '✅' : '❌'} {d.folio} {d.encontrado ? '— lo encontraste' : '— se te fue'}</div>
                   <div className="text-neutral-300">{d.explicacion}</div>
-                  <div className="text-neutral-500">Acción: {d.accion}</div>
+                  <div className="text-neutral-400">Acción: {d.accion}</div>
                 </li>
               ))}
             </ul>
@@ -152,7 +152,7 @@ export default function Muestra({ cfdis, cliente, version, ventana }) {
             <pre className="mt-2 whitespace-pre-wrap rounded-lg border border-neutral-800 bg-neutral-950 p-4 text-xs leading-relaxed text-neutral-200">{res.constancia}</pre>
             {res.corto && (
               <div className="mt-3 rounded-lg border border-neutral-800 bg-neutral-900 p-3 text-sm">
-                <div className="text-xs uppercase text-neutral-500">Para WhatsApp (corto; el despacho abre el enlace y ve todo)</div>
+                <div className="text-xs uppercase text-neutral-400">Para WhatsApp (corto; el despacho abre el enlace y ve todo)</div>
                 <div className="mt-1 text-neutral-200">{res.corto}</div>
               </div>
             )}

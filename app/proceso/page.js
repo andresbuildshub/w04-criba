@@ -20,7 +20,7 @@ function Rastro({ id }) {
       <p className="text-sm text-neutral-400">Seis chats, uno por rol, cada uno nuevo y sin memoria del anterior. Tiempo total de máquina: <b className="text-neutral-200">{min(r.totalSegundos)}</b>.</p>
       {r.pasos.map((p, i) => (
         <details key={p.clave} className="rounded-xl border border-neutral-800 p-3 text-sm">
-          <summary className="cursor-pointer"><b>{i + 1} · {p.rol}</b> <span className="text-neutral-500">· {min(p.segundos)} · salida completa, sin editar</span></summary>
+          <summary className="cursor-pointer"><b>{i + 1} · {p.rol}</b> <span className="text-neutral-400">· {min(p.segundos)} · salida completa, sin editar</span></summary>
           <pre className="mt-2 max-h-[28rem] overflow-auto whitespace-pre-wrap text-xs text-neutral-300">{p.salida}</pre>
         </details>
       ))}
@@ -49,7 +49,7 @@ export default function Proceso() {
       <section className="space-y-4">
         <H2>1 · Seis roles, cada uno un chat aparte</H2>
         <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="text-xs uppercase text-neutral-500"><tr><th className="p-2">Rol</th><th className="p-2">Recibe</th><th className="p-2">Entrega</th><th className="p-2">Chequeo</th></tr></thead>
+          <thead className="text-xs uppercase text-neutral-400"><tr><th className="p-2">Rol</th><th className="p-2">Recibe</th><th className="p-2">Entrega</th><th className="p-2">Chequeo</th></tr></thead>
           <tbody>{ROLES.map(r => <tr key={r.n} className="border-t border-neutral-800 align-top"><td className="p-2 font-semibold">{r.n} · {r.rol}</td><td className="p-2 text-neutral-300">{r.entrada}</td><td className="p-2 text-neutral-300">{r.salida}</td><td className="p-2 text-neutral-300">{r.chequeo}</td></tr>)}</tbody>
         </table></div>
         {DESPUES_DE_LOS_ROLES.map(d => <Caja key={d.paso}><h3 className="font-semibold">{d.paso} <span className="text-sm font-normal text-neutral-400">· {d.quien}</span></h3><p className="mt-1 text-sm text-neutral-300">{d.que}</p></Caja>)}
@@ -90,7 +90,7 @@ export default function Proceso() {
             <h3 className="font-semibold">{NOMBRE[p.id]} <span className="text-sm font-normal text-neutral-400">· faltas de la prueba automática: {revisarPieza(p, FUENTES).length}</span></h3>
             <ul className="mt-2 space-y-3 text-sm">{p.afirmaciones.map(a => { const f = FUENTES[a.fuente]; return (
               <li key={a.texto}><p className="text-neutral-100">{a.texto}</p>
-                <p className="mt-1 border-l-2 border-amber-300/60 pl-3 font-mono text-xs text-neutral-400">{f ? f.cita : 'SIN FUENTE'} <span className="text-neutral-500">— {f ? f.donde : ''}</span></p></li>) })}
+                <p className="mt-1 border-l-2 border-amber-300/60 pl-3 font-mono text-xs text-neutral-400">{f ? f.cita : 'SIN FUENTE'} <span className="text-neutral-400">— {f ? f.donde : ''}</span></p></li>) })}
             </ul>
           </Caja>
         ))}

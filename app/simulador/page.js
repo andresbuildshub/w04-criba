@@ -85,7 +85,7 @@ export default function Simulador() {
         <div><p className="text-xs text-neutral-400">Neto al año (menos fijos)</p><p className={`font-mono text-xl font-bold ${r.netoAnual < 0 ? 'text-red-300' : ''}`}>{fmt(r.netoAnual)}</p></div>
         <div><p className="text-xs text-neutral-400">Vacantes pagadas al mes para cubrir fijos</p><p className="font-mono text-xl font-bold">{Number.isFinite(r.equilibrioVacantesMes) ? r.equilibrioVacantesMes.toFixed(1) : '—'}</p></div>
       </section>
-      <p className="-mt-5 text-xs text-neutral-500">{Math.round(r.clientes1)} despachos chicos pagando · {Math.round(r.vacantesPagadas)} vacantes pagadas al año ({fmt(r.ingreso1)}) · {Math.round(r.clientes2)} planes anuales ({fmt(r.ingreso2)}) · fijos {fmt(r.fijosAnual)} al año</p>
+      <p className="-mt-5 text-xs text-neutral-400">{Math.round(r.clientes1)} despachos chicos pagando · {Math.round(r.vacantesPagadas)} vacantes pagadas al año ({fmt(r.ingreso1)}) · {Math.round(r.clientes2)} planes anuales ({fmt(r.ingreso2)}) · fijos {fmt(r.fijosAnual)} al año</p>
       {aviso && <p role="status" className="rounded-xl bg-neutral-900 p-3 text-sm text-neutral-200">{aviso}</p>}
 
       {GRUPOS.map(([titulo, llaves]) => (
@@ -105,9 +105,9 @@ export default function Simulador() {
                     onChange={e => cambiar(k, e.target.value)} className="w-36 rounded-xl border border-neutral-700 bg-neutral-900 p-2 font-mono" />
                   <span className="text-sm text-neutral-400">{c.u}</span>
                   {borradores[k] !== undefined && String(borradores[k]).trim() === '' && <span className="text-xs text-amber-200">vacío: se sigue usando {esPct(k) ? pct(v[k]) : v[k].toLocaleString('es-MX')}</span>}
-                  {v[k] !== BASE[k] && <span className="text-xs text-neutral-500">(base: {esPct(k) ? pct(BASE[k]) : BASE[k].toLocaleString('es-MX')})</span>}
+                  {v[k] !== BASE[k] && <span className="text-xs text-neutral-400">(base: {esPct(k) ? pct(BASE[k]) : BASE[k].toLocaleString('es-MX')})</span>}
                 </div>
-                <p className="mt-2 text-xs text-neutral-500">{c.fuente}</p>
+                <p className="mt-2 text-xs text-neutral-400">{c.fuente}</p>
               </div>
             )
           })}
@@ -122,7 +122,7 @@ export default function Simulador() {
           <button className="rounded-xl bg-amber-300 px-4 py-2 font-semibold text-neutral-950">Guardar</button>
           <button type="button" onClick={compartir} className="rounded-xl border border-neutral-700 px-4 py-2">Copiar enlace</button>
         </form>
-        <p className="text-xs text-neutral-500">Se guarda solo en este navegador (hasta {MAX_GUARDADOS}). El enlace lleva únicamente los números, sin nombre ni datos de nadie.</p>
+        <p className="text-xs text-neutral-400">Se guarda solo en este navegador (hasta {MAX_GUARDADOS}). El enlace lleva únicamente los números, sin nombre ni datos de nadie.</p>
         {guardados.length > 0 && (
           <ul className="space-y-2" aria-label="Escenarios guardados">
             {guardados.map((g, i) => {

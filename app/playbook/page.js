@@ -29,17 +29,17 @@ export default async function Playbook() {
         <H2>1 · Estrategia</H2>
         <Caja>
           <dl className="space-y-3 text-neutral-200">
-            <div><dt className="text-xs uppercase text-neutral-500">Primer público</dt><dd>{PUBLICO.quien} {PUBLICO.usuarioPagador}</dd></div>
-            <div><dt className="text-xs uppercase text-neutral-500">El momento</dt><dd>{PUBLICO.momento} {PUBLICO.limite}</dd></div>
-            <div><dt className="text-xs uppercase text-neutral-500">Lo que hace hoy</dt><dd>{PUBLICO.hoy}</dd></div>
-            <div><dt className="text-xs uppercase text-neutral-500">Posicionamiento</dt><dd>{POSICION} Frente a una prueba que entrega un ranking, Criba pide leer y no da veredicto. A quien quiere una lista ordenada lo pierdo, y no lo intento convencer.</dd></div>
-            <div><dt className="text-xs uppercase text-neutral-500">La promesa</dt><dd className="font-semibold text-amber-200">{PROMESA}</dd></div>
-            <div><dt className="text-xs uppercase text-neutral-500">La promesa que no hago</dt><dd>{NO_PROMETO.principal} Tampoco: {NO_PROMETO.tambien.join(' ')}</dd></div>
+            <div><dt className="text-xs uppercase text-neutral-400">Primer público</dt><dd>{PUBLICO.quien} {PUBLICO.usuarioPagador}</dd></div>
+            <div><dt className="text-xs uppercase text-neutral-400">El momento</dt><dd>{PUBLICO.momento} {PUBLICO.limite}</dd></div>
+            <div><dt className="text-xs uppercase text-neutral-400">Lo que hace hoy</dt><dd>{PUBLICO.hoy}</dd></div>
+            <div><dt className="text-xs uppercase text-neutral-400">Posicionamiento</dt><dd>{POSICION} Frente a una prueba que entrega un ranking, Criba pide leer y no da veredicto. A quien quiere una lista ordenada lo pierdo, y no lo intento convencer.</dd></div>
+            <div><dt className="text-xs uppercase text-neutral-400">La promesa</dt><dd className="font-semibold text-amber-200">{PROMESA}</dd></div>
+            <div><dt className="text-xs uppercase text-neutral-400">La promesa que no hago</dt><dd>{NO_PROMETO.principal} Tampoco: {NO_PROMETO.tambien.join(' ')}</dd></div>
           </dl>
         </Caja>
         <Caja>
           <h3 className="font-semibold">Con qué evidencia</h3>
-          <ul className="mt-2 space-y-1 text-sm">{EVIDENCIA.map(e => <li key={e.que} className="flex justify-between gap-4 border-b border-neutral-900 py-1"><span>{e.que} <span className="text-xs uppercase text-neutral-500">· {e.tipo}</span></span><b className="shrink-0">{e.valor}</b></li>)}</ul>
+          <ul className="mt-2 space-y-1 text-sm">{EVIDENCIA.map(e => <li key={e.que} className="flex justify-between gap-4 border-b border-neutral-900 py-1"><span>{e.que} <span className="text-xs uppercase text-neutral-400">· {e.tipo}</span></span><b className="shrink-0">{e.valor}</b></li>)}</ul>
         </Caja>
         <Caja>
           <h3 className="font-semibold">A quién no le hablo todavía</h3>
@@ -130,7 +130,7 @@ export default async function Playbook() {
         <Caja>
           <h3 className="font-semibold">Los mensajes, tal como salen</h3>
           <p className="text-sm text-neutral-400">Viven en el mismo archivo que las piezas y pasan la misma prueba. Yo copio y pego; lo único libre es el saludo.</p>
-          <ul className="mt-2 space-y-2 text-sm">{['tibio_a', 'tibio_b', 'frio_a', 'frio_b'].map(k => <li key={k}><span className="text-xs uppercase text-neutral-500">{NOMBRE_FUENTE[k]}</span><p className="rounded-lg bg-neutral-900 p-3 text-neutral-200">{MENSAJES[k]}</p></li>)}</ul>
+          <ul className="mt-2 space-y-2 text-sm">{['tibio_a', 'tibio_b', 'frio_a', 'frio_b'].map(k => <li key={k}><span className="text-xs uppercase text-neutral-400">{NOMBRE_FUENTE[k]}</span><p className="rounded-lg bg-neutral-900 p-3 text-neutral-200">{MENSAJES[k]}</p></li>)}</ul>
         </Caja>
       </section>
 
@@ -152,11 +152,11 @@ export default async function Playbook() {
           <h3 className="mt-4 font-semibold">Lo que cuenta el log por canal · últimos 30 días · en vivo</h3>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-xs">
-              <thead className="text-neutral-500"><tr><th className="p-2">Canal</th>{COLS.map(([, t]) => <th key={t} className="p-2">{t}</th>)}</tr></thead>
-              <tbody>{FUENTES_LOG.map(f => <tr key={f} className={`border-t border-neutral-800 ${f === 'prueba' ? 'text-neutral-500' : ''}`}><td className="p-2">{NOMBRE_FUENTE[f]}</td>{COLS.map(([e]) => <td key={e} className="p-2 font-mono">{s.porFuente[f][e] || 0}</td>)}</tr>)}</tbody>
+              <thead className="text-neutral-400"><tr><th className="p-2">Canal</th>{COLS.map(([, t]) => <th key={t} className="p-2">{t}</th>)}</tr></thead>
+              <tbody>{FUENTES_LOG.map(f => <tr key={f} className={`border-t border-neutral-800 ${f === 'prueba' ? 'text-neutral-400' : ''}`}><td className="p-2">{NOMBRE_FUENTE[f]}</td>{COLS.map(([e]) => <td key={e} className="p-2 font-mono">{s.porFuente[f][e] || 0}</td>)}</tr>)}</tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs text-neutral-500">Cada renglón es un canal, no una persona: el log guarda evento, día y por cuál enlace llegó, de una lista cerrada. "Abrieron guardar" y "abrieron mandar a colega" cuentan que se abrió la hoja de compartir, no que se mandó. El renglón de pruebas automáticas es mío y no cuenta como público.</p>
+          <p className="mt-2 text-xs text-neutral-400">Cada renglón es un canal, no una persona: el log guarda evento, día y por cuál enlace llegó, de una lista cerrada. "Abrieron guardar" y "abrieron mandar a colega" cuentan que se abrió la hoja de compartir, no que se mandó. El renglón de pruebas automáticas es mío y no cuenta como público.</p>
         </Caja>
       </section>
     </article>

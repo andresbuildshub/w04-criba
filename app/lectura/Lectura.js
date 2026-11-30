@@ -42,7 +42,7 @@ export default function Lectura({ t, noDice, children }) {
             {eleccion === 'otra' && <textarea aria-label="Su pregunta" value={propia} onChange={e => setPropia(e.target.value.slice(0, 200))} maxLength={200} rows={2} placeholder="Escríbala aquí" className="mt-2 block w-full rounded-lg border border-neutral-700 bg-neutral-900 p-2" />}
           </span>
         </label>
-        <p className="text-xs text-neutral-500">Lo que elija o escriba no sale de su teléfono. Solo se cuenta que alguien terminó la lectura hoy.</p>
+        <p className="text-xs text-neutral-400">Lo que elija o escriba no sale de su teléfono. Solo se cuenta que alguien terminó la lectura hoy.</p>
         {!listo && <button type="button" onClick={terminar} disabled={!puede} className="rounded-xl bg-amber-300 px-5 py-3 font-semibold text-neutral-950 disabled:opacity-40">Terminar</button>}
       </fieldset>
 

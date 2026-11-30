@@ -73,10 +73,10 @@ export default function Decision() {
       <div className="space-y-1">
         <label htmlFor="comentario" className="font-semibold">Comentario (opcional, máx. 300 caracteres)</label>
         <textarea id="comentario" rows={3} maxLength={300} value={f.comentario} onChange={e => set('comentario', e.target.value.slice(0, 300))} className="w-full rounded-xl border border-neutral-700 bg-neutral-900 p-3" placeholder="Sin datos personales, por favor." />
-        <div className="text-right text-xs text-neutral-500">{f.comentario.length}/300</div>
+        <div className="text-right text-xs text-neutral-400">{f.comentario.length}/300</div>
       </div>
       <input type="text" name="web" value={f.web} onChange={e => set('web', e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <p className="text-xs text-neutral-500">¿Quién hace esto? Andrés Álvarez Morphy, estudiante; proyecto de curso (Crystal Ball Studio) para probar si los despachos usarían una muestra así antes de entrevistar. Dudas: andres.builder@gmail.com</p>
+      <p className="text-xs text-neutral-400">¿Quién hace esto? Andrés Álvarez Morphy, estudiante; proyecto de curso (Crystal Ball Studio) para probar si los despachos usarían una muestra así antes de entrevistar. Dudas: andres.builder@gmail.com</p>
       <button type="submit" disabled={!listo || estado === 'enviando'} className="rounded-xl bg-amber-300 px-5 py-3 font-semibold text-neutral-950 disabled:opacity-40">{estado === 'enviando' ? 'Enviando…' : 'Registrar mi decisión'}</button>
       {estado === 'error' && <p className="text-rose-300">No se pudo registrar. Revise las opciones e intente de nuevo.</p>}
     </form>

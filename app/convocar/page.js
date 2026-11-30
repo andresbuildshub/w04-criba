@@ -31,13 +31,13 @@ export default function Convocar() {
       <header className="space-y-2">
         <p className="text-sm uppercase tracking-widest text-amber-300">Para dueños y encargados de despacho</p>
         <h1 className="text-3xl font-bold">Abra la muestra para su candidata</h1>
-        <p className="text-neutral-300">Usted decide cuándo la hace. El enlace es de <b>un solo uso</b>: caduca en 24 horas si no se abre y, una vez abierto, da <b>60 minutos</b>. Criba registra el intento (hora de inicio, hora de entrega, qué marcó) <b>sin nombre, sin teléfono, sin correo</b>, y la constancia que ella le mande dirá que se hizo con su enlace, en una sola sesión. Así ya no es "en su casa, dice que sola".</p>
+        <p className="text-neutral-300">Usted decide cuándo la hace. El enlace es de <b>un solo uso</b>: sirve 24 horas para empezar y, cuando ella toca <b>Empezar</b>, da <b>60 minutos</b>. Mandarlo por WhatsApp o abrirlo no gasta nada. Criba registra el intento (hora de inicio, hora de entrega, qué marcó) <b>sin nombre, sin teléfono, sin correo</b>, y la constancia que ella le mande dirá que se hizo con su enlace, en una sola sesión. Así ya no es "en su casa, dice que sola".</p>
       </header>
 
       <section className="space-y-3 rounded-2xl border border-amber-300/40 bg-amber-300/5 p-5" aria-labelledby="aviso-finalistas">
         <h2 id="aviso-finalistas" className="font-semibold text-amber-200">Antes: una ventana por cada finalista, o ninguna</h2>
         <p className="text-sm text-neutral-300"><b>Cada finalista necesita su propio enlace</b>: con tres finalistas, cree tres. Si solo la hace una, esa es la única con errores a la vista y las demás no muestran ninguno: le perjudica tenerla. Criba no las pone lado a lado ni las ordena: cada entrega se lee en su propia pantalla, y si una no entrega, eso no dice nada de ella.</p>
-        <p className="text-sm text-neutral-300"><b>Precio:</b> la primera ventana de esta vacante es <b>gratis</b>. De la segunda a la décima: <b>MX$490 por toda la vacante</b>, 30 días <b>No probar a ninguna cuesta MX$0.</b> <Link href="/pricing" className="underline">Ver precios</Link></p>
+        <p className="text-sm text-neutral-300"><b>Precio:</b> la primera ventana <b>entregada</b> de esta vacante es <b>gratis</b>; una ventana sin entrega no cuenta para nada. De la segunda a la décima: <b>MX$490 por toda la vacante</b>, 30 días <b>No probar a ninguna cuesta MX$0.</b> <Link href="/pricing" className="underline">Ver precios</Link></p>
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={() => elegir('todas')} aria-pressed={eleccion === 'todas'} className={`rounded-xl border px-3 py-3 text-sm font-semibold ${eleccion === 'todas' ? 'border-amber-300 bg-amber-300 text-neutral-950' : 'border-neutral-600'}`}>Probar a todas mis finalistas</button>
           <button type="button" onClick={() => elegir('ninguna')} aria-pressed={eleccion === 'ninguna'} className={`rounded-xl border px-3 py-3 text-sm font-semibold ${eleccion === 'ninguna' ? 'border-amber-300 bg-amber-300 text-neutral-950' : 'border-neutral-600'}`}>A ninguna</button>
@@ -48,7 +48,7 @@ export default function Convocar() {
             <li>Nada se cobra solo y esta página no le pide tarjeta, correo ni teléfono.</li>
             <li>Cuando su <b>segunda</b> finalista entregue, escríbame a <a href="mailto:andres.builder@gmail.com?subject=Criba%20-%20pago%20de%20vacante" className="underline">andres.builder@gmail.com</a> con el código de uno de sus enlaces.</li>
             <li>Le contesto con los datos para transferir <b>MX$490</b> y le mando un <b>recibo simple</b>. <b>Todavía no puedo darle factura</b>: no estoy dado de alta. Si sin factura no le sirve, dígamelo: es justo lo que necesito saber.</li>
-            <li>Si una finalista no pudo y le abre otra ventana <b>a ella misma</b>, esa no cuenta como segunda: dígamelo en el correo y no se cobra.</li>
+            <li>Si una finalista no pudo y le abre otra ventana <b>a ella misma</b>, esa no cuenta como segunda: dígamelo en el correo y no se cobra. Sepa que ella ya vio las facturas.</li>
           </ol>
         </div>
         {eleccion === 'ninguna' && <p role="status" className="text-sm text-neutral-200">De acuerdo. No se abrió nada y no se cobra nada. Si cambia de opinión, aquí sigue.</p>}
@@ -60,7 +60,7 @@ export default function Convocar() {
           <div className="space-y-1">
             <label htmlFor="despacho" className="font-semibold">Nombre de su despacho (aparece en la constancia)</label>
             <input id="despacho" value={despacho} onChange={e => setDespacho(e.target.value.slice(0, 40))} maxLength={40} required minLength={2} placeholder="Despacho Contable García" className="w-full rounded-xl border border-neutral-700 bg-neutral-900 p-3" />
-            <p className="text-xs text-neutral-500">Solo el nombre del negocio. No ponga correo ni teléfono: no los pedimos ni los guardamos.</p>
+            <p className="text-xs text-neutral-400">Solo el nombre del negocio. No ponga correo ni teléfono: no los pedimos ni los guardamos.</p>
           </div>
           <input type="text" name="web" value={web} onChange={e => setWeb(e.target.value)} className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button type="submit" disabled={despacho.trim().length < 2} className="rounded-xl bg-amber-300 px-5 py-3 font-semibold text-neutral-950 disabled:opacity-40">Crear el enlace de un solo uso</button>
@@ -87,7 +87,7 @@ export default function Convocar() {
         <ul className="list-disc space-y-1 pl-5">
           <li>No pide ni guarda su teléfono, su correo ni el de la candidata. El enlace lo manda usted, desde su WhatsApp.</li>
           <li>No vigila: sin cámara, sin grabación de pantalla, sin captura de teclas. Registra hora de inicio, hora de entrega y qué marcó. A usted le enseña que entregó dentro de los 60 minutos, no cuántos minutos le tomó: el tiempo también mide su teléfono y sus interrupciones.</li>
-          <li>La vista previa de WhatsApp no abre el enlace: los 60 minutos empiezan cuando la candidata lo abre en el navegador y ve las facturas.</li>
+          <li>Los 60 minutos empiezan cuando ella toca «Empezar», no cuando el enlace se manda o se abre: la vista previa de WhatsApp pide la página, pero no toca botones.</li>
           <li>No garantiza que lo hizo sola. Garantiza que fue en una sola sesión de 60 minutos, con su enlace. En la entrevista, pídale que explique una de las cuatro facturas en voz alta.</li>
         </ul>
       </section>

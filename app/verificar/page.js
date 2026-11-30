@@ -43,7 +43,7 @@ export default async function Verificar({ searchParams }) {
           </ul>
           <details className="rounded-lg border border-neutral-800 p-3 text-sm"><summary className="cursor-pointer">Lo que escribió al cliente (tal cual)</summary><p className="mt-2 whitespace-pre-wrap text-neutral-200">«{intento.mensaje}»</p></details>
           <p className="text-sm text-neutral-400">Lo que esto NO dice: que esté certificada, que sea apta, que lo escribió sola, ni cómo va a trabajar. Lo que sí: fue una sola sesión de 60 minutos con su enlace, y aquí está lo que se le fue. En la llamada pídale que explique en voz alta justo esa factura, y pregúntele cómo lo resolvió y qué usó.</p>
-          <p className="text-xs text-neutral-500">Esta pantalla es de una sola persona, y así se queda: Criba no pone a dos finalistas lado a lado ni muestra cuántos minutos tardó cada una. El tiempo también mide su teléfono, sus datos y sus interrupciones.</p>
+          <p className="text-xs text-neutral-400">Esta pantalla es de una sola persona, y así se queda: Criba no pone a dos finalistas lado a lado ni muestra cuántos minutos tardó cada una. El tiempo también mide su teléfono, sus datos y sus interrupciones.</p>
         </section>
       )}
 
@@ -72,7 +72,7 @@ export default async function Verificar({ searchParams }) {
           <p className="mt-2 text-sm text-neutral-300">Dos causas distintas: el enlace llegó cortado (vuelva a abrirlo completo desde la constancia) o alguien cambió un número. Si al abrirlo completo sigue en rojo, los datos se editaron.</p>
         </section>
       ))}
-      <p className="text-xs text-neutral-500">Esta página no guarda el código, ni quién lo abrió. Solo cuenta que alguien verificó una constancia hoy (ver <Link href="/metrica" className="underline">métrica</Link>).</p>
+      <p className="text-xs text-neutral-400">Esta página no guarda el código, ni quién lo abrió. Solo cuenta que alguien verificó una constancia hoy (ver <Link href="/metrica" className="underline">métrica</Link>).</p>
     </div>
   )
 }

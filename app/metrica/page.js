@@ -20,13 +20,13 @@ export default async function Metrica() {
       <header className="space-y-2">
         <p className="text-sm uppercase tracking-widest text-amber-300">Bitácora de eventos · últimos 14 días · datos reales</p>
         <h1 className="text-3xl font-bold">Métrica: qué hizo la gente, no quién</h1>
-        <p className="text-neutral-300">Cada visita deja a lo más un evento con nombre y el día. Sin hora, sin IP, sin cookie, sin código de constancia, sin texto. Con pocas visitas una hora sería un nombre; por eso solo se guarda el día.</p>
+        <p className="text-neutral-300">Cada visita deja a lo más un evento con nombre y el día. Sin hora, sin IP, sin cookie, sin código de constancia, sin texto. Con pocas visitas una hora sería un nombre; por eso solo se guarda el día. Corrección de la letra (2026-11-29): el almacenamiento (Vercel Blob) le pone hora de subida a cada archivo, y una ventana guarda la hora en que empezó y la de entrega para cerrar los 60 minutos. Criba no lee esas horas para nada más, no las muestra y no calcula minutos; solo yo tengo acceso al almacenamiento.</p>
       </header>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5"><div className="text-xs uppercase text-neutral-500">Eventos en 14 días</div><div className="text-4xl font-bold">{s.total}</div></div>
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5"><div className="text-xs uppercase text-neutral-500">Constancias verificadas</div><div className="text-4xl font-bold">{s.verificaciones}</div></div>
-        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5"><div className="text-xs uppercase text-neutral-500">Regresos declarados</div><div className="text-4xl font-bold">{s.regresos}</div></div>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5"><div className="text-xs uppercase text-neutral-400">Eventos en 14 días</div><div className="text-4xl font-bold">{s.total}</div></div>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5"><div className="text-xs uppercase text-neutral-400">Constancias verificadas</div><div className="text-4xl font-bold">{s.verificaciones}</div></div>
+        <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5"><div className="text-xs uppercase text-neutral-400">Regresos declarados</div><div className="text-4xl font-bold">{s.regresos}</div></div>
       </section>
 
       <section className="grid gap-6 sm:grid-cols-2">
@@ -51,8 +51,8 @@ export default async function Metrica() {
 
       <section className="rounded-2xl border border-neutral-800 p-5">
         <h2 className="font-semibold">Por día</h2>
-        {dias.length === 0 ? <p className="mt-2 text-sm text-neutral-500">Todavía ningún evento en 14 días.</p> : (
-          <div className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-neutral-500"><tr><th className="p-2">Día</th>{EVENTOS.map(e => <th key={e} className="p-2">{e}</th>)}</tr></thead>
+        {dias.length === 0 ? <p className="mt-2 text-sm text-neutral-400">Todavía ningún evento en 14 días.</p> : (
+          <div className="mt-2 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-neutral-400"><tr><th className="p-2">Día</th>{EVENTOS.map(e => <th key={e} className="p-2">{e}</th>)}</tr></thead>
             <tbody>{dias.map(d => <tr key={d} className="border-t border-neutral-800"><td className="p-2 font-mono">{d}</td>{EVENTOS.map(e => <td key={e} className="p-2">{s.porDia[d][e] || ''}</td>)}</tr>)}</tbody></table></div>
         )}
       </section>
@@ -66,7 +66,7 @@ export default async function Metrica() {
           <li>Guardar lo que alguien escribió: ni mensajes, ni comentarios, ni selecciones.</li>
           <li>Grabar sesiones o teclas (sin Clarity, sin Hotjar): un grabador guardaría las respuestas de la candidata.</li>
         </ul>
-        <p className="text-xs text-neutral-500">Nota de honestidad: los eventos del 2026-11-05 y del 2026-11-10 incluyen el pase mecánico (pruebas automatizadas de las semanas 13 y 14), no solo personas. Persistencia: {persistencia}. Las dos columnas de esta semana: el log mide credibilidad (abrió, verificó); las sesiones con personas miden compromiso (pidió entrevista, reenvió el link), y eso no vive aquí.</p>
+        <p className="text-xs text-neutral-400">Nota de honestidad: los eventos del 2026-11-05 y del 2026-11-10 incluyen el pase mecánico (pruebas automatizadas de las semanas 13 y 14), no solo personas. Persistencia: {persistencia}. Las dos columnas de esta semana: el log mide credibilidad (abrió, verificó); las sesiones con personas miden compromiso (pidió entrevista, reenvió el link), y eso no vive aquí.</p>
       </section>
     </div>
   )

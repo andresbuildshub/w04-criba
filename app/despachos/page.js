@@ -52,7 +52,7 @@ export default function Despachos() {
           <li>Finalistas reales que han usado una ventana: <b>0</b>. La pantalla está probada con pruebas automáticas, no con una contratación de verdad.</li>
           <li>Precio: la primera ventana de cada vacante es gratis; las demás, MX$490 por vacante, por transferencia y con recibo simple. Todavía no puedo dar factura.</li>
         </ul>
-        <p className="text-xs text-neutral-500">Cómo se escribió esta página y qué se le cortó: <Link href="/proceso" className="underline">proceso</Link>. Quién la hace: Andrés Álvarez Morphy, estudiante (andres.builder@gmail.com).</p>
+        <p className="text-xs text-neutral-400">Cómo se escribió esta página y qué se le cortó: <Link href="/proceso" className="underline">proceso</Link>. Quién la hace: Andrés Álvarez Morphy, estudiante (andres.builder@gmail.com).</p>
       </section>
     </div>
   )
