@@ -60,3 +60,12 @@ test('la invitación nueva sigue pasando el revisor de voz y dice cuándo empiez
   assert.deepEqual(revisarTexto(t), [])
   assert.match(t, /empiezan cuando toca «Empezar»/)
 })
+
+test('sombra: /estado no muestra la hora de inicio ni la de entrega (juntas son sus minutos)', () => {
+  const s = leer('app/estado/page.js')
+  assert.ok(!/horaMX\(c\.abierta\)/.test(s) && !/horaMX\(c\.entregada\)/.test(s))
+})
+
+test('una sola palabra para lo gratis: la primera ventana ENTREGADA', () => {
+  for (const p of ['lib/precios.js', 'app/convocar/page.js', 'app/pricing/page.js']) assert.ok(!/primera ventana registrada/.test(leer(p)), p)
+})

@@ -1,6 +1,7 @@
 import { leerConvocatoria, estado, horaMX } from '../../lib/convocatorias'
 import Link from 'next/link'
 export const dynamic = 'force-dynamic'
+// Semana 16 (persona sintética, socio r1): /estado mostraba la hora de inicio y la de entrega → los minutos se podían restar, contra la sombra de la semana 15. Ya no muestra ninguna de las dos.
 // Página normal para el dueño: ¿ya se abrió? ¿ya entregó? Sin cuenta: quien tiene el enlace, ve el estado. No muestra el intento ni el código.
 export default async function Estado({ searchParams }) {
   const q = await searchParams
@@ -12,8 +13,8 @@ export default async function Estado({ searchParams }) {
       <h1 className="text-3xl font-bold">{!c ? 'Este enlace no existe' : c.entregada ? 'Ya entregó' : c.abierta ? (e.ok ? 'Empezó; está en sus 60 minutos' : 'Empezó y no hay entrega registrada') : (e.motivo === 'caducada' ? 'Caducó sin que empezara' : 'Todavía no empieza')}</h1>
       {c && <ul className="space-y-1 text-neutral-300">
         <li>Despacho: <b>{c.despacho}</b> · creado {horaMX(c.creada)} · caduca {horaMX(c.expira)} si no empieza. Que el enlace se haya mandado o abierto no cuenta: los 60 minutos empiezan cuando ella toca «Empezar».</li>
-        {c.abierta && <li>Empezó: {horaMX(c.abierta)}</li>}
-        {c.entregada && <li>Entregado: {horaMX(c.entregada)}. La candidata tiene la constancia y el código; cuando se lo mande, ábralo en <Link href="/verificar" className="underline">verificar</Link>.</li>}
+        {c.abierta && <li>Empezó{c.entregada ? '' : ' (la hora no se muestra: con la de entrega serían sus minutos)'}.</li>}
+        {c.entregada && <li>Entregó dentro de su ventana de 60 minutos. La candidata tiene la constancia y el código; cuando se lo mande, ábralo en <Link href="/verificar" className="underline">verificar</Link>.</li>}
       </ul>}
       {c && !c.entregada && (!e.ok) && <p className="rounded-xl border border-neutral-700 p-3 text-sm text-neutral-300">No hay entrega registrada. <b>Esto no dice nada de ella</b>: pudo fallar su conexión, su teléfono o este sitio, o no tener una hora libre de corrido. Si ella se lo pide, ábrale otra a ella misma: no se cobra. Ella ya vio las facturas.</p>}
       <p className="text-xs text-neutral-400">Esta página no guarda nada ni sabe quién la abrió.</p>
