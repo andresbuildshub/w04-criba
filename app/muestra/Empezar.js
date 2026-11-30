@@ -18,7 +18,7 @@ export default function Empezar({ id, despacho, minutos, expira }) {
       <h1 className="text-3xl font-bold">Sus {minutos} minutos todavía no empiezan</h1>
       <p className="text-neutral-300">Empiezan cuando toque <b>Empezar</b>. Abrir este enlace no cuenta, y que se lo hayan mandado por WhatsApp tampoco.</p>
       <ul className="list-disc space-y-2 pl-5 text-neutral-300">
-        <li>Hágala en un solo aparato y con una hora libre de corrido. Si se le cierra la página, vuelva a abrir este mismo enlace: lo que llevaba marcado sigue guardado en ese aparato.</li>
+        <li>Hágala en un solo aparato y con una hora libre de corrido. Si se le cierra la página, vuelva a abrir este mismo enlace desde el mismo lugar (si lo abrió desde WhatsApp, desde WhatsApp): lo que llevaba marcado sigue guardado en ese aparato y ese navegador.</li>
         <li>Puede usar leyes, apuntes o una IA. Al final se declara, sin castigo.</li>
         <li>No escriba su nombre en el mensaje al cliente del ejercicio: ese texto se guarda tal cual.</li>
         <li>Si ahora no puede, no toque nada. El enlace sirve para empezar hasta el {expira}.</li>

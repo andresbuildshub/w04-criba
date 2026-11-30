@@ -27,7 +27,7 @@ export default function Convocar() {
     finally { setCreando(false) }
   }
   // Lo que el despacho le manda a la finalista. Vive en lib/piezas.js y pasa la misma prueba que las piezas (semana 15).
-  const texto = res ? invitacion(res.enlace) : ''
+  const texto = res ? invitacion(res.enlace, res.expira) : ''
   async function copiar() { try { await navigator.clipboard.writeText(texto); setCopiado(true); setTimeout(() => setCopiado(false), 2000) } catch {} }
 
   return (

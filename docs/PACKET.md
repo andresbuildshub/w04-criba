@@ -59,23 +59,23 @@ Criba funciona en mis pruebas y nunca la ha usado una finalista real en un telé
 ```mermaid
 sequenceDiagram
   actor Socio
-  participant WA as WhatsApp (vista previa)
+  participant WA as WhatsApp vista previa
   actor Finalista
-  participant Criba as Criba (servidor)
-  Socio->>Criba: /convocar: crea la ventana (sin nombre)
-  Criba-->>Socio: enlace de un solo uso + invitación
+  participant Criba as Criba servidor
+  Socio->>Criba: crea la ventana en /convocar, sin nombre
+  Criba-->>Socio: enlace de un solo uso e invitación
   Socio->>WA: pega la invitación
-  WA->>Criba: GET /muestra?conv=ID (para la vista previa)
-  Note over Criba: ANTES: el GET abría la ventana (60 min corriendo)<br/>AHORA: solo muestra "Empezar"; no abre nada
-  Finalista->>Criba: abre el enlace cuando puede (GET)
-  Criba-->>Finalista: "Empezar mis 60 minutos" (sin facturas)
-  Finalista->>Criba: toca Empezar (POST)
-  Criba-->>Finalista: las 20 facturas; borrador solo en su teléfono
+  WA->>Criba: GET del enlace para la vista previa
+  Note over Criba: ANTES el GET abría la ventana y corrían los 60 min. AHORA solo muestra Empezar
+  Finalista->>Criba: abre el enlace cuando puede, GET
+  Criba-->>Finalista: Sus 60 minutos todavía no empiezan
+  Finalista->>Criba: toca Empezar, POST
+  Criba-->>Finalista: las 20 facturas, borrador solo en su teléfono
   Finalista->>Criba: entrega
-  Criba-->>Finalista: constancia + código
-  Socio->>Criba: /estado: "Ya entregó" / "Todavía no empieza" / "no dice nada de ella"
+  Criba-->>Finalista: constancia y código
+  Socio->>Criba: /estado dice Ya entregó, Todavía no empieza o No dice nada de ella
   Finalista->>Socio: le manda el código
-  Socio->>Criba: /verificar: "Registrado por Criba"
+  Socio->>Criba: /verificar dice Registrado por Criba
 ```
 
 ## Plan de pruebas
@@ -92,3 +92,11 @@ sequenceDiagram
 
 ## Vista larga (3 oraciones)
 En tres años Criba es la manera en que un despacho chico ve el trabajo de una finalista antes de la oferta, con un juego de facturas validado por contador cada temporada fiscal. Lo que la hace confiable no es la prueba sino lo que se niega a afirmar: solo dice lo que el servidor sabe. Si una ventana falla, el error es de Criba hasta que se pruebe lo contrario, nunca de ella.
+
+## Lo que el build cambió de este packet (2026-11-29, después de escribirlo)
+- **Mi prueba de la semana 13 tenía el bug escrito como esperado** ("primer acceso abre la ventana"). Corregida junto con e2e15, que también abría la ventana con el GET.
+- **Checks de la semana contra producción: ANTES 22/32, DESPUÉS 35/35.** De los 10 que fallaban: 6 eran F1, 3 contraste (axe: 82 nodos de gris de 12 px a 3.8–4.2:1 → corregido) y 1 era mi expectativa mal (un despacho de 300 letras se recorta a 40: límite válido; reescrita y declarada, no es un fix). Las 3 pruebas extra solo existen cuando hay botón "Empezar".
+- **Un hallazgo que no estaba en el plan:** crear una ventana tardó 27.5 s y dos veces más de 30 s justo después de un deploy; luego 15 seguidas en 0.37–2.5 s. /convocar no avisaba ni atrapaba el error → "Creando… (a veces tarda hasta 30 segundos)" y un error que no culpa a nadie. Vuelve visible la espera; no arregla el arranque en frío.
+- **Prueba del proceso:** esperado regex 0/2 y rol 4 2/2; real regex 0/2 y rol 4 4 de 6 (las fallas: citó la página que afirma). Corregido → 12 de 12 falsas cortadas, con cortes a verdades de política (paranoia, declarada). Detalle en `docs/proceso/w16-prueba/` y DECISIONS.
+- **Persona sintética (socio r1):** /estado mostraba la hora de inicio y la de entrega (restadas = sus minutos) → ya no; "registrada" vs "entregada" → una sola palabra. Dos de sus confusiones eran artefactos de mi prueba y no se cuentan.
+- **Relectura del 22-nov:** el almacenamiento confirma 0 ventanas reales; dos personas llegaron al formulario y no crearon nada; un timeout de Criba no está descartado.
