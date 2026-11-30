@@ -23,7 +23,7 @@ export default function Convocar() {
       const j = await r.json()
       if (!r.ok) { setErr(j.error || 'No se pudo crear el enlace.'); return }
       setRes(j); registrar('convocatoria_creada', 'convocar')
-    } catch { setErr('No se pudo crear el enlace: revise su señal y vuelva a intentar. Si no apareció ningún enlace, no se creó nada.') }
+    } catch { setErr('No llegó respuesta. Puede ser la conexión o este sitio; desde aquí no se sabe. Vuelva a tocar el botón. Si al final le quedan dos enlaces, mande solo uno: el otro caduca solo en 24 horas, nunca empieza y no cuenta para nada ni se cobra.') }
     finally { setCreando(false) }
   }
   // Lo que el despacho le manda a la finalista. Vive en lib/piezas.js y pasa la misma prueba que las piezas (semana 15).
