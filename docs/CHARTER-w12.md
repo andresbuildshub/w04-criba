@@ -31,6 +31,6 @@ Ventanas entregadas en vacantes reales de despachos. Hoy: 0.
 - **Ventana:** enlace de un solo uso que abre el socio.
 - **Marca:** una factura que ella señala como mal clasificada.
 - **Mensaje:** lo que ella le escribe al cliente.
-- **Clave:** la lista pública y versionada de los 4 errores.
+- **Clave:** la lista de los 4 errores; no se publica. Lo público es la rúbrica.
 - **Constancia:** el resultado limitado a esa tarea.
 - **Entrega:** el registro de que la ventana terminó con un resultado.

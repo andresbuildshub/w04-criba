@@ -14,7 +14,7 @@ Before the module closes, /product loads and shows input, rule, output and what 
 ## Flow
 ```mermaid
 flowchart LR
-  A[Her marks] --> B[Fixed rule: public key]
+  A[Her marks] --> B[Fixed rule: private key, public rubric]
   M[Her message] --> V[Labeled simulated check]
   B --> C[Caught / missed / marked by mistake]
   V --> D[Result limited to the task]
@@ -29,7 +29,7 @@ sequenceDiagram
   participant Criba
   Partner->>Criba: opens one-use window
   Finalist->>Criba: taps start, marks, writes message
-  Criba->>Criba: fixed rule compares with public key
+  Criba->>Criba: fixed rule compares with the private key
   Criba-->>Finalist: result limited to the task
   Partner->>Criba: checks the code
 ```
