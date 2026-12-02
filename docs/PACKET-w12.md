@@ -49,5 +49,8 @@ Next.js, Tailwind, Vercel, GitHub. Data layer: Vercel Blob instead of Supabase, 
 ## Test plan
 1. `/product` uses `calificarSeleccion`, the production rule. 2. Empty marks never read as a verdict on the person. 3. All earlier tests still pass. 4. The page loads in production at phone width. 5. Security floor: no new form, no new storage.
 
+## Mockup
+No image mockup was made before the code this week. The build log shows a screenshot of the built page.
+
 ## Open
 Real domain not bought. Blueprint of T8 for week 12 not on file. Key not reviewed by an accountant.
