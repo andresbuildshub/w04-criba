@@ -26,7 +26,7 @@ export default async function Page({ searchParams }) {
           <p className="text-neutral-300">{razon} Si solo quiere practicar, la <Link href="/muestra" className="underline">muestra libre</Link> sigue abierta (esa no se registra).</p>
           {e.motivo !== 'ya_entregada' && <div className="rounded-xl border border-neutral-700 p-4 text-neutral-300">
             <p>Lo que alcanzó a marcar no se envió: el despacho solo ve que no hubo entrega, y su pantalla le dice que eso no dice nada de usted.</p>
-            <p className="mt-2">Si algo falló (la señal, el teléfono o este sitio), no es una falta suya y el despacho no lo ve como una. Puede mandarle esto:</p>
+            <p className="mt-2">Si algo falló (la señal, el teléfono o este sitio), no es una falta suya. Criba no sabe qué piensa el despacho; sí sabe lo que su pantalla le dice: que esto no dice nada de usted, y le pide ofrecerle otro enlace sin esperar a que usted lo pida. Si se lo abre, serán las mismas 20 facturas, y él lo sabe. Si no le escribe, puede mandarle esto:</p>
             <p className="mt-2 rounded-lg bg-neutral-900 p-3 font-mono text-sm text-neutral-100">«Se me cerró la muestra antes de entregar. ¿Me puede abrir otro enlace?»</p>
             <p className="mt-2 text-sm">Abrirle otro no le cuesta nada al despacho.</p>
           </div>}

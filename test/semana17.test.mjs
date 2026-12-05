@@ -36,8 +36,8 @@ test('Demo Day: la página junta todo, cuenta a las personas por tipo de evidenc
   assert.match(TRANSFER.resultado.estado, /NO ENVIADA/)
   assert.equal(TRANSFER.resultado.esperadoVsReal.filter(x => x[2] === 'Perdí.').length, 3, 'las predicciones perdidas se publican')
   assert.ok(!/siempre|cada vez/i.test(AFIRMACION.texto), 'la afirmación no dice "cada vez"')
-  assert.match(AFIRMACION.texto, /^Al menos cuatro/)
-  assert.equal(AFIRMACION.apoyos.length, 4)
+  assert.match(AFIRMACION.texto, /^Al menos cinco/)
+  assert.equal(AFIRMACION.apoyos.length, 5)
 })
 
 test('la Pieza D (otro público) no entra a las piezas que se envían y su rastro existe', async () => {
@@ -61,4 +61,10 @@ test('/verificar dice de cuántas facturas es el "N de 4" y con qué coincide el
   const s = leer('app/verificar/page.js')
   assert.match(s, /20 facturas inventadas ya clasificadas; 4 están mal clasificadas/)
   assert.ok(!/\. Coincide\.</.test(s), 'ya no dice "Coincide." a secas')
+})
+
+test('la pantalla de cierre de la finalista no afirma lo que el despacho piensa', () => {
+  const s = leer('app/muestra/page.js')
+  assert.ok(!/no lo ve como una/.test(s))
+  assert.match(s, /Criba no sabe qué piensa el despacho/)
 })

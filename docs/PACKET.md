@@ -1,3 +1,69 @@
+# Semana 17 · DEMO DAY · sección agregada al packet (2026-12-04)
+
+> La semana pide **una sección corta en el packet que ya existe**, no un packet nuevo ni funciones nuevas. Viene del Brain Bending de hoy (`w17-fight/`, lente OPERATOR, T5). Todo lo que sigue está también en la página [/demoday](https://w04-criba.vercel.app/demoday), que junta el sitio para quien evalúa.
+
+## 1. La afirmación que defiendo, y lo que no dice
+**Al menos cuatro afirmaciones de Criba resultaron falsas. Cada una se corrigió el día en que se encontró, y el antes y el después son públicos. Ninguna la encontró un usuario, ni yo sin que algo me empujara.**
+
+| Afirmación falsa | Cómo se probó | Antes | Después |
+|---|---|---|---|
+| "Un dueño USÓ LO GRATIS" en /about (15 a 19-nov): lo había dicho, no hecho | Contra el log de ese día, en la discusión de la semana 15 | "USÓ LO GRATIS" | "DIJO QUE USARÍA", corrección a la vista |
+| "La vista previa de WhatsApp no abre el enlace" (29-nov) | Un GET con el User-Agent de WhatsApp contra una ventana sintética | 22 de 32 | 35 de 35 |
+| "Garantiza… el enlace del despacho" (4-dic): el nombre es texto libre | El ataque: crear la ventana con el nombre de otro despacho, entregar y leer /verificar | 5 de 10 | 10 de 10 |
+| "Pasó / No pasó" en /verificar, arriba de "esto no dice que sea apta" (4-dic) | La encontró el verificador de mi proceso al correrlo para otro público; prueba: entregar con 1 de 4 y leer lo que recibe quien decide | 4 de 7 | 7 de 7 |
+
+**No dice** que alguien la quiera: ninguna persona real ha pedido una constancia honesta sobre sí misma, y la única condición puesta a los MX$490 fue que Criba traiga y filtre perfiles (F7), que es lo que Criba no hace. **No dice** que el resto esté limpio: en /convocar conté 20 afirmaciones y 9 tienen prueba fechada en producción. Los cuatro avisos existen por un curso que termina este mes: una página de tarea, dos sesiones de discusión y un verificador que corrí porque una tarea lo pedía. Del 16 de diciembre en adelante el detector de la quinta es: ninguno.
+
+**Limitación:** la hoja de respuestas. Nunca la ha leído un contador titulado, es la única afirmación que no puedo atacar yo ni corregir el mismo día, y hay una duda anotada desde el 8 de octubre (factura 7) que dejé abierta 57 días.
+**Qué me haría cambiar de opinión:** 9-dic, un contador con nombre o "no encontré revisor"; 15-dic, leída. Si alguna de las 4 marcadas como error no lo es, o 2 o más de 20 están mal (dos discutibles = una mal), dejo de defender la afirmación.
+
+## 2. Un recorrido real, una decisión y la siguiente prueba
+- **Recorrido:** el socio crea la ventana en /convocar → pega la invitación en WhatsApp (la vista previa no gasta nada) → la finalista toca «Empezar», marca, entrega → el socio lee /estado y /verificar. Hoy contra producción: 35 de 35 (el recorrido "iPhone" corrió con perfil de iPhone sobre Chrome: WebKit no se descargó). Con una persona real: nunca.
+- **La decisión que cambié:** sin identidad para el despacho. La defendí "por ella" y no encontré en el Charter ninguna condición que lo pida: la 5 y la 6 son de la candidata. Por esa decisión toda ventana es "la primera", lo gratis depende de la honestidad del socio, el pago es un sistema de honor y mi regla de pausa tenía un gatillo que no puedo ver. No se construye esta semana; va en la hoja de ruta.
+- **La decisión que defendí:** la candidata nunca paga y Criba no trae candidatas, aunque el único dueño que habló de pagar lo pidió.
+- **La siguiente prueba (lunes 7-dic):** 4 mensajes con dos preguntas sobre cosas que ya pasaron y ningún enlace (el enlace espera a que un contador lea la hoja). Predicción: 0 de 4 con vacante abierta. Cómo leo cada respuesta está escrito en DECISIONS antes de mandar. Me quedo con dos tareas antes del 15 (los mensajes y el contador) y taché tres en público: WebKit real, Android de gama baja y contar las afirmaciones de las otras páginas.
+
+## 3. Mismo proceso, otro público
+Corrí los seis roles de la semana 15, **sin tocar sus instrucciones**, para el contador general de una empresa mediana (el público que mi regla del 19 de noviembre nombra como el siguiente). Seis chats nuevos, 6 minutos de máquina. Salidas completas en `docs/proceso/d/` y en /proceso.
+
+| | |
+|---|---|
+| **Reutilicé** | Los seis roles, el guion, "cita o se corta", el chequeo por tipo de fuente, las reglas de voz, la promesa |
+| **Cambié a mano** | El bloque de público y momento, el vocabulario (sin "despacho" ni "socio"), una promesa que no se hace (que el ejercicio se parezca a su trabajo), una prohibición nueva (no pasarle lo que dijo un socio de despacho), el canal (frío, LinkedIn) |
+| **Lo que esperaba (escrito antes)** | 5 predicciones. **Perdí 3**: el redactor no escribió "despacho" hablándole al lector; no entró ninguna afirmación inventada sobre este público; y el verificador sí notó el problema de fondo, mejor que yo |
+| **Lo que el proceso encontró que yo no** | Tres pantallas a las que llegaría quien conteste "sí" le hablan a un despacho; y /verificar enseña "Pasó / No pasó" cuando una regla mía de la semana 12 dice que el resultado nunca trae "aprobado" |
+| **Lo que tuvo que decidir una persona** | No mandarla. Quitar el veredicto "Pasó / No pasó" del producto (hecho el mismo día). Y la pregunta de fondo: si un auxiliar de empresa no le escribe a "un cliente", la mitad de la muestra no mide su trabajo. Eso solo lo contesta alguien de ese público |
+
+## 4. Personas reales, contadas (la meta eran 10; no se llegó)
+| Qué | Cuántas |
+|---|---|
+| Mensajes enviados | 11 (5 en frío, 6 tibios) |
+| Contestaron por escrito | 5 (1 del frío, dicho mío; 4 tibios, texto literal en el repo) |
+| Uso observado en el log, por canal | 10 llegadas, 3 lecturas terminadas, 3 aperturas de /convocar, 0 ventanas: entre 1 y 6 personas |
+| Conversación de precio | 1 dueño de despacho (palabras, no actos) |
+| Respuestas en el tablero | 3, del 29-nov, origen sin identificar |
+| Ventanas de un despacho real · uso repetido · pago | 0 · 0 registrado · 0 |
+
+Las sesiones de las semanas 13 y 14 y todas las personas sintéticas son **simuladas** y no cuentan. Y la razón por la que la ventana la abre el socio ("el dueño no confía en una prueba hecha en casa") salió de esas sesiones simuladas.
+
+## 5. Hoja de ruta V2 (tres, ninguna construida)
+1. **La hoja leída por un contador titulado, y un segundo juego**: un socio preguntó "si realmente entiende el proceso contable"; quien repite ve las mismas facturas.
+2. **Un código de vacante que una las ventanas del mismo despacho**: hoy lo gratis no se puede hacer valer y la segunda constancia no puede decir que es una repetición.
+3. **Una línea de razón por factura marcada**: un socio escribió que quería ver "cómo detecta errores y cómo justifica sus decisiones".
+
+## 6. Pruebas de esta semana y lo que respondí
+- Ataque del nombre (`test/ataque17.mjs`), producción: 5 de 10 → 10 de 10.
+- /estado leído como el socio (`test/estado17.mjs`), producción: 2 de 6 → 6 de 6.
+- Los 60 minutos, esperados de verdad en producción por primera vez (antes solo con reloj simulado): ver DECISIONS.
+- Suite de la semana 16 contra el build de hoy: 35 de 35 (perfil de iPhone sobre Chrome). Unitarias: 49.
+- Prueba del veredicto (`test/veredicto17.mjs`), producción: 4 de 7 → 7 de 7. Mi primera corrida dio 6 de 7 por un error mío en la expresión; corregida y dicha.
+- Persona sintética (simulada, una contadora general, dos rondas): `docs/PERSONA-w17.md`. Arreglé dos confusiones de /verificar, y la peor de la segunda ronda era una oración que yo había escrito esa noche.
+- **Encontrado y no arreglado:** las 11 afirmaciones de /convocar sin prueba en producción; las cuatro promesas de pago que nunca se han ejercido; Android de gama baja; WebKit real.
+
+---
+
+> Debajo, el packet de la semana 16, sin cambios. Los anteriores están en `PACKET-w04.md`, `PACKET-w12.md`, `PACKET-w13.md`, `PACKET-w14.md` y `PACKET-w15.md`.
+
 # PACKET — Criba · Semana 16 · HARDENING: que sobreviva al contacto
 
 > Packet antes del código (2026-11-29). Viene del Brain Bending de hoy (`w16-fight/`, lente MONEY, T5). Los packets anteriores están en `PACKET-w04.md`, `PACKET-w13.md`, `PACKET-w14.md` y `PACKET-w15.md`; aquí solo va lo que este sprint cambia. **Sin funciones nuevas**: tres chequeos, la falla más grave que pueda reproducir arreglada y vuelta a probar, y la prueba del proceso de la semana 15 con una afirmación sin sustento.
@@ -103,64 +169,3 @@ En tres años Criba es la manera en que un despacho chico ve el trabajo de una f
 - **Relectura del 22-nov:** el almacenamiento confirma 0 ventanas reales; dos personas llegaron al formulario y no crearon nada; un timeout de Criba no está descartado.
 - **Teléfono real (2026-11-29, dicho de Andrés):** su iPhone, WhatsApp real, 3 ventanas sintéticas: la vista previa no empieza la ventana, las marcas sobreviven al bloqueo y a cerrar WhatsApp, la entrega queda registrada — 3 de 3. Por la regla escrita antes, F1 queda arreglado y verificado en un iPhone (sin probar en Android de gama baja) y **F2 sube a primero**.
 - **Respuesta real al '¿de qué dependía?' (2026-11-29):** no nombró la factura (F2 no sube); dependía de que Criba le trajera y filtrara perfiles. Nuevo fallo, F7: el pagador cree que Criba hace la selección, que es justo lo que Criba se niega a hacer. n=1, dicho.
-
----
-
-# Semana 17 · DEMO DAY · sección agregada al packet (2026-12-04)
-
-> La semana pide **una sección corta en el packet que ya existe**, no un packet nuevo ni funciones nuevas. Viene del Brain Bending de hoy (`w17-fight/`, lente OPERATOR, T5). Todo lo que sigue está también en la página [/demoday](https://w04-criba.vercel.app/demoday), que junta el sitio para quien evalúa.
-
-## 1. La afirmación que defiendo, y lo que no dice
-**Dos afirmaciones de Criba resultaron falsas al probarlas contra producción. Las dos se corrigieron el día en que se encontraron, y el antes y el después son públicos.**
-
-| Afirmación falsa | Cómo se probó | Antes | Después |
-|---|---|---|---|
-| "La vista previa de WhatsApp no abre el enlace" (29-nov) | Un GET con el User-Agent de WhatsApp contra una ventana sintética | 22 de 32 | 35 de 35 |
-| "Garantiza… el enlace del despacho" (4-dic): el nombre es texto libre | El ataque: crear la ventana con el nombre de otro despacho, entregar y leer /verificar | 5 de 10 | 10 de 10 |
-
-**No dice** que alguien la quiera: ninguna persona real ha pedido una constancia honesta sobre sí misma, y la única condición puesta a los MX$490 fue que Criba traiga y filtre perfiles (F7), que es lo que Criba no hace. **No dice** que el resto esté limpio: en /convocar conté 20 afirmaciones y 9 tienen prueba fechada en producción. Las dos veces el aviso vino de fuera (una página del curso y una sesión de discusión).
-
-**Limitación:** la hoja de respuestas. Nunca la ha leído un contador titulado, es la única afirmación que no puedo atacar yo ni corregir el mismo día, y hay una duda anotada desde el 8 de octubre (factura 7) que dejé abierta 57 días.
-**Qué me haría cambiar de opinión:** 9-dic, un contador con nombre o "no encontré revisor"; 15-dic, leída. Si alguna de las 4 marcadas como error no lo es, o 2 o más de 20 están mal (dos discutibles = una mal), dejo de defender la afirmación.
-
-## 2. Un recorrido real, una decisión y la siguiente prueba
-- **Recorrido:** el socio crea la ventana en /convocar → pega la invitación en WhatsApp (la vista previa no gasta nada) → la finalista toca «Empezar», marca, entrega → el socio lee /estado y /verificar. Hoy contra producción: 35 de 35 (el recorrido "iPhone" corrió con perfil de iPhone sobre Chrome: WebKit no se descargó). Con una persona real: nunca.
-- **La decisión que cambié:** sin identidad para el despacho. La defendí "por ella" y no encontré en el Charter ninguna condición que lo pida: la 5 y la 6 son de la candidata. Por esa decisión toda ventana es "la primera", lo gratis depende de la honestidad del socio, el pago es un sistema de honor y mi regla de pausa tenía un gatillo que no puedo ver. No se construye esta semana; va en la hoja de ruta.
-- **La decisión que defendí:** la candidata nunca paga y Criba no trae candidatas, aunque el único dueño que habló de pagar lo pidió.
-- **La siguiente prueba (lunes 7-dic):** 4 mensajes con dos preguntas antes de cualquier enlace. Predicción: 0 de 4 con vacante abierta. Cómo leo cada respuesta está escrito en DECISIONS antes de mandar.
-
-## 3. Mismo proceso, otro público
-Corrí los seis roles de la semana 15, **sin tocar sus instrucciones**, para el contador general de una empresa mediana (el público que mi regla del 19 de noviembre nombra como el siguiente). Seis chats nuevos, 6 minutos de máquina. Salidas completas en `docs/proceso/d/` y en /proceso.
-
-| | |
-|---|---|
-| **Reutilicé** | Los seis roles, el guion, "cita o se corta", el chequeo por tipo de fuente, las reglas de voz, la promesa |
-| **Cambié a mano** | El bloque de público y momento, el vocabulario (sin "despacho" ni "socio"), una promesa que no se hace (que el ejercicio se parezca a su trabajo), una prohibición nueva (no pasarle lo que dijo un socio de despacho), el canal (frío, LinkedIn) |
-| **Lo que esperaba (escrito antes)** | 5 predicciones. **Perdí 3**: el redactor no escribió "despacho" hablándole al lector; no entró ninguna afirmación inventada sobre este público; y el verificador sí notó el problema de fondo, mejor que yo |
-| **Lo que el proceso encontró que yo no** | Tres pantallas a las que llegaría quien conteste "sí" le hablan a un despacho; y /verificar enseña "Pasó / No pasó" cuando una regla mía de la semana 12 dice que el resultado nunca trae "aprobado" |
-| **Lo que tuvo que decidir una persona** | No mandarla. Dejar la contradicción de "Pasó / No pasó" anotada y sin arreglar. Y la pregunta de fondo: si un auxiliar de empresa no le escribe a "un cliente", la mitad de la muestra no mide su trabajo. Eso solo lo contesta alguien de ese público |
-
-## 4. Personas reales, contadas (la meta eran 10; no se llegó)
-| Qué | Cuántas |
-|---|---|
-| Mensajes enviados | 11 (5 en frío, 6 tibios) |
-| Contestaron por escrito | 5 (1 del frío, dicho mío; 4 tibios, texto literal en el repo) |
-| Uso observado en el log, por canal | 10 llegadas, 3 lecturas terminadas, 3 aperturas de /convocar, 0 ventanas: entre 1 y 6 personas |
-| Conversación de precio | 1 dueño de despacho (palabras, no actos) |
-| Respuestas en el tablero | 3, del 29-nov, origen sin identificar |
-| Ventanas de un despacho real · uso repetido · pago | 0 · 0 registrado · 0 |
-
-Las sesiones de las semanas 13 y 14 y todas las personas sintéticas son **simuladas** y no cuentan. Y la razón por la que la ventana la abre el socio ("el dueño no confía en una prueba hecha en casa") salió de esas sesiones simuladas.
-
-## 5. Hoja de ruta V2 (tres, ninguna construida)
-1. **La hoja leída por un contador titulado, y un segundo juego**: un socio preguntó "si realmente entiende el proceso contable"; quien repite ve las mismas facturas.
-2. **Un código de vacante que una las ventanas del mismo despacho**: hoy lo gratis no se puede hacer valer y la segunda constancia no puede decir que es una repetición.
-3. **Una línea de razón por factura marcada**: un socio escribió que quería ver "cómo detecta errores y cómo justifica sus decisiones".
-
-## 6. Pruebas de esta semana y lo que respondí
-- Ataque del nombre (`test/ataque17.mjs`), producción: 5 de 10 → 10 de 10.
-- /estado leído como el socio (`test/estado17.mjs`), producción: 2 de 6 → 6 de 6.
-- Los 60 minutos, esperados de verdad en producción por primera vez (antes solo con reloj simulado): ver DECISIONS.
-- Suite de la semana 16 contra el build de hoy: 35 de 35. Unitarias: 47.
-- Persona sintética (simulada): `docs/PERSONA-w17.md`.
-- **Encontrado y no arreglado:** "Pasó / No pasó" en /verificar; las 11 afirmaciones de /convocar sin prueba en producción; las cuatro promesas de pago que nunca se han ejercido; Android de gama baja; WebKit real.
