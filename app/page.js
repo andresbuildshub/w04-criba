@@ -40,6 +40,8 @@ export default function Home() {
         </p>
       </section>
 
+      <p className="text-sm text-neutral-300">¿Viene a evaluar el proyecto? <Link href="/demoday" className="underline">Demo Day</Link> junta en una página dónde está cada cosa, a cuántas personas reales ha llegado Criba y qué prueba sigue.</p>
+
       <p className="text-sm text-neutral-400">¿Quién hace esto? Andrés Álvarez Morphy, estudiante. Es un proyecto de curso (Crystal Ball Studio) para probar una idea con despachos reales antes de cobrarle a nadie. Dudas: andres.builder@gmail.com</p>
 
       <section className="grid gap-6 text-sm text-neutral-300 sm:grid-cols-3">

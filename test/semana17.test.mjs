@@ -23,3 +23,25 @@ test('/estado: si empezó y no hay entrega, el socio actúa primero y la página
   assert.match(s, /mismas 20 facturas/)
   assert.match(s, /segunda constancia no lo va a decir/)
 })
+
+test('Demo Day: la página junta todo, cuenta a las personas por tipo de evidencia y no infla nada', async () => {
+  const { MAPA, USUARIOS, V2, TRANSFER, AFIRMACION } = await import('../lib/demoday.js')
+  for (const m of MAPA) for (const [h] of m.donde) if (h.startsWith('/')) assert.ok(fs.existsSync(new URL('../app' + h.split('#')[0].replace(/\/$/, '') + '/page.js', import.meta.url)) || h === '/', h + ' existe')
+  assert.equal(V2.length, 3, 'la hoja de ruta tiene tres cosas')
+  assert.ok(V2.every(v => v.porque && v.antes), 'cada cosa de la hoja de ruta dice por qué y qué va antes')
+  const fila = t => USUARIOS.filas.find(f => f.tipo.startsWith(t))
+  assert.equal(fila('Ventanas creadas por un despacho real').cuenta, '0')
+  assert.equal(fila('Disposición a pagar').cuenta, '0')
+  assert.match(USUARIOS.simulado, /simulad/)
+  assert.match(TRANSFER.resultado.estado, /NO ENVIADA/)
+  assert.equal(TRANSFER.resultado.esperadoVsReal.filter(x => x[2] === 'Perdí.').length, 3, 'las predicciones perdidas se publican')
+  assert.ok(!/siempre|cada vez/i.test(AFIRMACION.texto), 'la afirmación no dice "cada vez"')
+})
+
+test('la Pieza D (otro público) no entra a las piezas que se envían y su rastro existe', async () => {
+  const { PIEZAS } = await import('../lib/piezas.js')
+  assert.ok(!('d' in PIEZAS), 'la pieza D no está en lib/piezas.js: no se envía')
+  for (const f of ['ESPERADO.md', '1-ficha.md', '4-afirmaciones.md', '6-final.md', 'tiempos.tsv']) assert.ok(fs.existsSync(new URL('../docs/proceso/d/' + f, import.meta.url)), f)
+  const rastro = JSON.parse(leer('lib/rastro.json'))
+  assert.equal(rastro.d.pasos.length, 6)
+})

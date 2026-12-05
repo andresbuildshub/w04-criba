@@ -6,7 +6,9 @@ set -e
 P=$1; RAIZ=$(cd "$(dirname "$0")/../.." && pwd); S="$RAIZ/scripts/proceso"; O="$RAIZ/docs/proceso/$P"
 mkdir -p "$O"; touch "$O/tiempos.tsv"
 cd "$RAIZ"
-CTX=$(cat "$S/contexto.md"); ENC=$(cat "$S/encargos/$P.md")
+# Semana 17: una pieza puede traer su propio contexto (otro público) en contexto-<pieza>.md; si no, usa el de siempre.
+CF="$S/contexto.md"; [ -f "$S/contexto-$P.md" ] && CF="$S/contexto-$P.md"
+CTX=$(cat "$CF"); ENC=$(cat "$S/encargos/$P.md")
 rol() { # $1 archivo de rol, $2 nombre de salida, $3 texto de entradas
   # Si el rol ya dejó una salida buena, no se repite (reanudar después de un corte).
   if [ -s "$O/$2.md" ] && ! grep -q "hit your" "$O/$2.md"; then echo "$2: ya estaba"; return; fi

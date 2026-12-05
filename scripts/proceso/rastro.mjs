@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const PASOS = [['1-ficha', 'Investigación'], ['2-borrador', 'Redacción'], ['3-visual', 'Producción visual'], ['4-afirmaciones', 'Verificación de afirmaciones'], ['5-estilo', 'Revisión de estilo'], ['6-final', 'Revisión final']]
 const out = {}
-for (const p of ['a', 'b', 'c']) {
+for (const p of ['a', 'b', 'c', 'd']) {
   const dir = join(raiz, 'docs', 'proceso', p)
   if (!existsSync(join(dir, '6-final.md'))) continue
   const tiempos = Object.fromEntries(readFileSync(join(dir, 'tiempos.tsv'), 'utf8').trim().split('\n').map(l => { const [k, s, cuando] = l.split('\t'); return [k, { s: Number(s), cuando }] }))

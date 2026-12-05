@@ -106,8 +106,14 @@ export default function Proceso() {
         <p className="text-sm text-neutral-300">La lista de verbos con la que empecé detuvo <b>{soloVerbos} de {CASOS.length}</b>. Las otras dos no tenían ningún verbo prohibido: afirmaban autoría y cercanía con un posesivo. Agregué esos patrones y hoy rechaza <b>{todas} de {CASOS.length}</b>. La sexta todavía no la he escrito.</p>
       </section>
 
+      <section id="pieza-d" className="space-y-4">
+        <H2>6 · Semana 17: el mismo proceso, para otro público</H2>
+        <p className="text-neutral-300">El 4 de diciembre corrí los mismos seis roles, sin tocar sus instrucciones, para un lector distinto: el contador general de una empresa mediana. Cambié a mano el bloque de público y el encargo. Antes de correr escribí lo que esperaba (<a className="underline" href={`${REPO}docs/proceso/d/ESPERADO.md`}>docs/proceso/d/ESPERADO.md</a>). Lo que reutilicé, lo que cambié, lo que pasó y lo que tuve que decidir yo está en <Link href="/demoday#otro-publico" className="underline">Demo Day</Link>. La pieza no se ha enviado a nadie.</p>
+        <Caja><h3 className="mb-2 font-semibold">Pieza D · texto, mensaje en frío</h3><Rastro id="d" /></Caja>
+      </section>
+
       <section className="space-y-3">
-        <H2>6 · Lo que este proceso no resuelve</H2>
+        <H2>7 · Lo que este proceso no resuelve</H2>
         <ul className="list-disc space-y-1 pl-5 text-neutral-300">{LIMITES_DEL_PROCESO.map(l => <li key={l}>{l}</li>)}</ul>
         <p className="text-sm text-neutral-400">Ninguna pieza usa la entrega de una candidata real, ni una estadística sobre candidatas. La finalista de las piezas no existe (<a className="underline" href={`${REPO}lib/demo.js`}>lib/demo.js</a>).</p>
       </section>
