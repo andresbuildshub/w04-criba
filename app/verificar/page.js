@@ -38,7 +38,7 @@ export default async function Verificar({ searchParams }) {
             <li>Muestra abierta con un enlace que dice <b>«{intento.despacho}»</b>. Ese nombre lo escribió quien abrió la ventana y Criba no lo comprobó: si usted no abrió este enlace, este registro no es de su despacho. Entregó dentro de la ventana de {VENTANA_MIN} minutos · una sola sesión, un solo intento.</li>
             <li>Encontró <b>{intento.aciertos.length} de 4</b>: {intento.aciertos.map(i => TIPO[i]).join('; ') || 'ninguno'}.</li>
             <li className={intento.omitidos.length ? 'text-amber-200' : ''}>Se le fue: <b>{intento.omitidos.length ? intento.omitidos.map(i => TIPO[i]).join('; ') : 'ninguno'}</b>.</li>
-            <li>Marcó de más (estaba bien): <b>{intento.falsos.length}</b>{intento.falsos.length > 0 && <>: {intento.falsos.map(id => { const f = CFDIS.find(c => c.id === id); return f ? `${f.folio}, ${f.concepto}` : id }).join('; ')}</>}. {intento.aprobado ? 'Pasó' : 'No pasó'} la regla (3 o más, a lo sumo una de más).</li>
+            <li>Marcó de más (estaba bien): <b>{intento.falsos.length}</b>{intento.falsos.length > 0 && <>: {intento.falsos.map(id => { const f = CFDIS.find(c => c.id === id); return f ? `${f.folio}, ${f.concepto}` : id }).join('; ')}</>}.</li>
             <li>Su mensaje al cliente cumplió {intento.cumplidos} de {intento.total} verificaciones de texto (reglas, no IA). Ayuda declarada: {ASIST[intento.asistencia] || intento.asistencia}.</li>
           </ul>
           <details className="rounded-lg border border-neutral-800 p-3 text-sm"><summary className="cursor-pointer">Lo que escribió al cliente (tal cual)</summary><p className="mt-2 whitespace-pre-wrap text-neutral-200">«{intento.mensaje}»</p></details>

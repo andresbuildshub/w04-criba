@@ -45,3 +45,12 @@ test('la Pieza D (otro público) no entra a las piezas que se envían y su rastr
   const rastro = JSON.parse(leer('lib/rastro.json'))
   assert.equal(rastro.d.pasos.length, 6)
 })
+
+test('sombra: ninguna pantalla que lee quien decide trae un veredicto sobre ella (pasó / no pasó / aprobado)', () => {
+  // Lo encontró el verificador (rol 4) al correr el proceso para otro público: /verificar decía "Pasó / No pasó" cuatro renglones arriba de "esto NO dice que sea apta".
+  for (const p of ['app/api/calificar/route.js', 'app/verificar/page.js', 'app/muestra/Muestra.js']) {
+    const s = leer(p).replace(/\/\/.*$/gm, '')
+    assert.ok(!/PASÓ|No pasó|'Pasó'|No aprobado|Aprobado en esta muestra/.test(s), p + ' no muestra veredicto')
+  }
+  assert.ok(!/aprobado: sel\.aprobado/.test(leer('app/api/calificar/route.js')), 'el intento registrado ya no guarda "aprobado"')
+})

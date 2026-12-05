@@ -119,8 +119,8 @@ export default function Muestra({ cfdis, cliente, version, ventana }) {
       {res && (
         <section className="space-y-6 rounded-2xl border border-neutral-700 bg-neutral-900 p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="text-2xl font-bold">{res.seleccion.aprobado ? 'Aprobado en esta muestra' : 'No aprobado en esta muestra'}</h2>
-            <span className="text-sm text-neutral-400">{res.seleccion.aciertos.length} de 4 errores · {res.seleccion.falsos.length} falso(s) positivo(s) · regla {res.seleccion.version}</span>
+            <h2 className="text-2xl font-bold">Encontraste {res.seleccion.aciertos.length} de 4</h2>
+            <span className="text-sm text-neutral-400">{res.seleccion.falsos.length} marcada(s) de más · rúbrica {res.seleccion.version} · sin veredicto: eso lo decide quien lo lee</span>
           </div>
 
           <div>
