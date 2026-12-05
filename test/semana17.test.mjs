@@ -36,6 +36,8 @@ test('Demo Day: la página junta todo, cuenta a las personas por tipo de evidenc
   assert.match(TRANSFER.resultado.estado, /NO ENVIADA/)
   assert.equal(TRANSFER.resultado.esperadoVsReal.filter(x => x[2] === 'Perdí.').length, 3, 'las predicciones perdidas se publican')
   assert.ok(!/siempre|cada vez/i.test(AFIRMACION.texto), 'la afirmación no dice "cada vez"')
+  assert.match(AFIRMACION.texto, /^Al menos cuatro/)
+  assert.equal(AFIRMACION.apoyos.length, 4)
 })
 
 test('la Pieza D (otro público) no entra a las piezas que se envían y su rastro existe', async () => {

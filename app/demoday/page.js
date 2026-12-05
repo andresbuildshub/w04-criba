@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FECHA, MAPA, AFIRMACION, USUARIOS, SOMBRA, V2, SIGUIENTE, TRANSFER } from '../../lib/demoday'
+import { FECHA, ULTIMO_ATAQUE, MAPA, AFIRMACION, USUARIOS, SOMBRA, V2, SIGUIENTE, TRANSFER, TACHADO, REGLAS_VIVAS } from '../../lib/demoday'
 
 export const metadata = { title: 'Demo Day — Criba' }
 
@@ -32,8 +32,9 @@ export default function DemoDay() {
         <H2 id="afirmacion">2 · La afirmación que defiendo</H2>
         <Caja tono="border-amber-300/40 bg-amber-300/5">
           <p className="text-lg font-semibold">{AFIRMACION.texto}</p>
-          <ul className="mt-3 space-y-2 text-sm text-neutral-300">{AFIRMACION.apoyos.map(a => <li key={a.que}>• {a.que} <b>Antes {a.antes}, después {a.despues}.</b> <span className="text-neutral-400">({a.tipo})</span></li>)}</ul>
+          <ul className="mt-3 space-y-2 text-sm text-neutral-300">{AFIRMACION.apoyos.map(a => <li key={a.que}>• {a.que} <b>Antes: {a.antes}. Después: {a.despues}.</b> <span className="text-neutral-400">({a.tipo})</span></li>)}</ul>
         </Caja>
+        <p className="text-sm text-neutral-300"><b>Última vez que se atacaron las afirmaciones de Criba contra producción: {ULTIMO_ATAQUE.dia}</b> ({ULTIMO_ATAQUE.que}; build {ULTIMO_ATAQUE.build}). Si esta fecha se ve vieja, es que nadie lo ha vuelto a hacer.</p>
         <Caja>
           <h3 className="font-semibold">Lo que esa afirmación no dice</h3>
           <ul className="mt-2 space-y-2 text-sm text-neutral-300">{AFIRMACION.noDice.map(x => <li key={x}>• {x}</li>)}</ul>
@@ -104,6 +105,12 @@ export default function DemoDay() {
       <section className="space-y-3">
         <H2 id="siguiente">7 · La siguiente prueba, con lo que espero antes de hacerla</H2>
         {SIGUIENTE.map(s => <Caja key={s.dia}><h3 className="font-semibold">{s.dia}</h3><p className="mt-1 text-sm text-neutral-300">{s.que}</p><p className="mt-1 text-sm text-neutral-300"><span className="text-neutral-400">Espero:</span> {s.espero}</p></Caja>)}
+      </section>
+
+      <section className="space-y-3">
+        <H2 id="reglas">8 · Las reglas que siguen en pie, y lo que ya no prometo</H2>
+        <Caja><h3 className="font-semibold">Reglas con fecha</h3><ul className="mt-2 space-y-2 text-sm text-neutral-300">{REGLAS_VIVAS.map(x => <li key={x}>• {x}</li>)}</ul></Caja>
+        <Caja><h3 className="font-semibold">Tachado en público</h3><ul className="mt-2 space-y-2 text-sm text-neutral-300">{TACHADO.map(x => <li key={x} className="line-through decoration-neutral-500">{x}</li>)}</ul><p className="mt-2 text-sm text-neutral-400">Me quedo con dos tareas antes del 15 de diciembre: los cuatro mensajes del lunes 7 y el contador titulado.</p></Caja>
       </section>
 
       <p className="text-sm text-neutral-400">Repositorio: <a className="underline" href="https://github.com/andresbuildshub/w04-criba">github.com/andresbuildshub/w04-criba</a> · Decisiones fechadas: <a className="underline" href="https://github.com/andresbuildshub/w04-criba/blob/main/docs/DECISIONS.md">docs/DECISIONS.md</a> · Andrés Álvarez Morphy, estudiante (Crystal Ball Studio).</p>
