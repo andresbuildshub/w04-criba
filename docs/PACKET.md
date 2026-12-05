@@ -3,7 +3,7 @@
 > La semana pide **una sección corta en el packet que ya existe**, no un packet nuevo ni funciones nuevas. Viene del Brain Bending de hoy (`w17-fight/`, lente OPERATOR, T5). Todo lo que sigue está también en la página [/demoday](https://w04-criba.vercel.app/demoday), que junta el sitio para quien evalúa.
 
 ## 1. La afirmación que defiendo, y lo que no dice
-**Al menos cuatro afirmaciones de Criba resultaron falsas. Cada una se corrigió el día en que se encontró, y el antes y el después son públicos. Ninguna la encontró un usuario, ni yo sin que algo me empujara.**
+**Al menos cinco afirmaciones de Criba resultaron falsas. Cada una se corrigió el día en que se encontró, y el antes y el después son públicos. Ninguna la encontró un usuario. Cuatro salieron porque algo me empujó; la quinta la vi yo, leyendo una salida.**
 
 | Afirmación falsa | Cómo se probó | Antes | Después |
 |---|---|---|---|
@@ -11,8 +11,9 @@
 | "La vista previa de WhatsApp no abre el enlace" (29-nov) | Un GET con el User-Agent de WhatsApp contra una ventana sintética | 22 de 32 | 35 de 35 |
 | "Garantiza… el enlace del despacho" (4-dic): el nombre es texto libre | El ataque: crear la ventana con el nombre de otro despacho, entregar y leer /verificar | 5 de 10 | 10 de 10 |
 | "Pasó / No pasó" en /verificar, arriba de "esto no dice que sea apta" (4-dic) | La encontró el verificador de mi proceso al correrlo para otro público; prueba: entregar con 1 de 4 y leer lo que recibe quien decide | 4 de 7 | 7 de 7 |
+| "El despacho no lo ve como una [falta]", en la pantalla de la finalista con sus 60 minutos vencidos (4-dic): Criba no sabe qué piensa el despacho | La vi yo, leyendo la salida de la prueba de los 60 minutos | 2 de 5 | 5 de 5 |
 
-**No dice** que alguien la quiera: ninguna persona real ha pedido una constancia honesta sobre sí misma, y la única condición puesta a los MX$490 fue que Criba traiga y filtre perfiles (F7), que es lo que Criba no hace. **No dice** que el resto esté limpio: en /convocar conté 20 afirmaciones y 9 tienen prueba fechada en producción. Los cuatro avisos existen por un curso que termina este mes: una página de tarea, dos sesiones de discusión y un verificador que corrí porque una tarea lo pedía. Del 16 de diciembre en adelante el detector de la quinta es: ninguno.
+**No dice** que alguien la quiera: ninguna persona real ha pedido una constancia honesta sobre sí misma, y la única condición puesta a los MX$490 fue que Criba traiga y filtre perfiles (F7), que es lo que Criba no hace. **No dice** que el resto esté limpio: en /convocar conté 20 afirmaciones y 9 tienen prueba fechada en producción. Cuatro de los cinco avisos existen por un curso que termina este mes: una página de tarea, dos sesiones de discusión y un verificador que corrí porque una tarea lo pedía. Del 16 de diciembre en adelante el detector de la siguiente es: ninguno.
 
 **Limitación:** la hoja de respuestas. Nunca la ha leído un contador titulado, es la única afirmación que no puedo atacar yo ni corregir el mismo día, y hay una duda anotada desde el 8 de octubre (factura 7) que dejé abierta 57 días.
 **Qué me haría cambiar de opinión:** 9-dic, un contador con nombre o "no encontré revisor"; 15-dic, leída. Si alguna de las 4 marcadas como error no lo es, o 2 o más de 20 están mal (dos discutibles = una mal), dejo de defender la afirmación.
@@ -54,11 +55,12 @@ Las sesiones de las semanas 13 y 14 y todas las personas sintéticas son **simul
 ## 6. Pruebas de esta semana y lo que respondí
 - Ataque del nombre (`test/ataque17.mjs`), producción: 5 de 10 → 10 de 10.
 - /estado leído como el socio (`test/estado17.mjs`), producción: 2 de 6 → 6 de 6.
-- Los 60 minutos, esperados de verdad en producción por primera vez (antes solo con reloj simulado): ver DECISIONS.
-- Suite de la semana 16 contra el build de hoy: 35 de 35 (perfil de iPhone sobre Chrome). Unitarias: 49.
+- Los 60 minutos, medidos una vez en producción (antes solo con reloj simulado), con la predicción escrita antes: abierta en el 59:07, cerrada en el 60:39, un segundo «Empezar» rechazado. Una ventana, una vez.
+- Pantalla de cierre de la finalista (`test/cierre17.mjs`), producción: 2 de 5 → 5 de 5.
+- Corrida final, después del último cambio (commit e4499c4): suite de la semana 16, 35 de 35 (perfil de iPhone sobre Chrome); unitarias, 50.
 - Prueba del veredicto (`test/veredicto17.mjs`), producción: 4 de 7 → 7 de 7. Mi primera corrida dio 6 de 7 por un error mío en la expresión; corregida y dicha.
 - Persona sintética (simulada, una contadora general, dos rondas): `docs/PERSONA-w17.md`. Arreglé dos confusiones de /verificar, y la peor de la segunda ronda era una oración que yo había escrito esa noche.
-- **Encontrado y no arreglado:** las 11 afirmaciones de /convocar sin prueba en producción; las cuatro promesas de pago que nunca se han ejercido; Android de gama baja; WebKit real.
+- **Encontrado y no arreglado:** no hay periodo de gracia ni cuenta regresiva (una entrega tocada en el 59:40 con datos lentos pierde la hora); las 11 afirmaciones de /convocar sin prueba en producción; las cuatro promesas de pago que nunca se han ejercido; Android de gama baja; WebKit real.
 
 ---
 
