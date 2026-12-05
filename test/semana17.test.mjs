@@ -14,3 +14,12 @@ test('el nombre del despacho es texto libre: ninguna pantalla lo presenta como c
   }
   assert.ok(!/Abierta con el enlace de \$\{/.test(leer('app/api/calificar/route.js')), 'la constancia no dice "con el enlace de <despacho>" a secas')
 })
+
+test('/estado: si empezó y no hay entrega, el socio actúa primero y la página dice lo que cuesta', () => {
+  // Brain Bending, ronda 19: la instrucción de pedir otro enlace vivía solo en la pantalla de la finalista (la persona con menos poder).
+  const s = leer('app/estado/page.js')
+  assert.ok(!/Si ella se lo pide/.test(s), 'ya no espera a que ella lo pida')
+  assert.match(s, /No espere a que ella se lo pida/)
+  assert.match(s, /mismas 20 facturas/)
+  assert.match(s, /segunda constancia no lo va a decir/)
+})

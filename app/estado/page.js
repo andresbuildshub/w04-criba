@@ -16,7 +16,7 @@ export default async function Estado({ searchParams }) {
         {c.abierta && <li>Empezó{c.entregada ? '' : ' (la hora no se muestra: con la de entrega serían sus minutos)'}.</li>}
         {c.entregada && <li>Entregó dentro de su ventana de 60 minutos. La candidata tiene la constancia y el código; cuando se lo mande, ábralo en <Link href="/verificar" className="underline">verificar</Link>.</li>}
       </ul>}
-      {c && !c.entregada && (!e.ok) && <p className="rounded-xl border border-neutral-700 p-3 text-sm text-neutral-300">No hay entrega registrada. <b>Esto no dice nada de ella</b>: pudo fallar su conexión, su teléfono o este sitio, o no tener una hora libre de corrido. Si ella se lo pide, ábrale otra a ella misma: no se cobra. Ella ya vio las facturas.</p>}
+      {c && !c.entregada && (!e.ok) && <p className="rounded-xl border border-neutral-700 p-3 text-sm text-neutral-300">No hay entrega registrada. <b>Esto no dice nada de ella</b>: pudo fallar su conexión, su teléfono o este sitio, o no tener una hora libre de corrido. <b>No espere a que ella se lo pida</b>: ofrézcale usted otra ventana, a ella misma, sin preguntarle por qué (no se cobra). Sepa lo que cuesta: son las mismas 20 facturas y ella ya las vio. Criba no liga una ventana con otra, así que la segunda constancia no lo va a decir: anótelo usted.</p>}
       <p className="text-xs text-neutral-400">Esta página no guarda nada ni sabe quién la abrió.</p>
     </div>
   )
