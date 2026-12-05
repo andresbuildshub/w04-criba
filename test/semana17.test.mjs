@@ -56,3 +56,9 @@ test('sombra: ninguna pantalla que lee quien decide trae un veredicto sobre ella
   }
   assert.ok(!/aprobado: sel\.aprobado/.test(leer('app/api/calificar/route.js')), 'el intento registrado ya no guarda "aprobado"')
 })
+
+test('/verificar dice de cuántas facturas es el "N de 4" y con qué coincide el código (persona sintética, semana 17)', () => {
+  const s = leer('app/verificar/page.js')
+  assert.match(s, /20 facturas inventadas ya clasificadas; 4 están mal clasificadas/)
+  assert.ok(!/\. Coincide\.</.test(s), 'ya no dice "Coincide." a secas')
+})

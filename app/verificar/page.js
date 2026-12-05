@@ -33,10 +33,10 @@ export default async function Verificar({ searchParams }) {
 
       {intento && (
         <section className="space-y-3 rounded-2xl border border-emerald-400/40 bg-emerald-400/5 p-5">
-          <p className="text-xl font-semibold text-emerald-200">Registrado por Criba el {horaMX(intento.entrega)}. Coincide.</p>
+          <p className="text-xl font-semibold text-emerald-200">Registrado por Criba el {horaMX(intento.entrega).replace(/\.$/, '')}: el código que usted abrió coincide con una entrega registrada.</p>
           <ul className="space-y-1 text-neutral-200">
             <li>Muestra abierta con un enlace que dice <b>«{intento.despacho}»</b>. Ese nombre lo escribió quien abrió la ventana y Criba no lo comprobó: si usted no abrió este enlace, este registro no es de su despacho. Entregó dentro de la ventana de {VENTANA_MIN} minutos · una sola sesión, un solo intento.</li>
-            <li>Encontró <b>{intento.aciertos.length} de 4</b>: {intento.aciertos.map(i => TIPO[i]).join('; ') || 'ninguno'}.</li>
+            <li>El ejercicio son 20 facturas inventadas ya clasificadas; 4 están mal clasificadas. Encontró <b>{intento.aciertos.length} de 4</b>: {intento.aciertos.map(i => TIPO[i]).join('; ') || 'ninguno'}.</li>
             <li className={intento.omitidos.length ? 'text-amber-200' : ''}>Se le fue: <b>{intento.omitidos.length ? intento.omitidos.map(i => TIPO[i]).join('; ') : 'ninguno'}</b>.</li>
             <li>Marcó de más (estaba bien): <b>{intento.falsos.length}</b>{intento.falsos.length > 0 && <>: {intento.falsos.map(id => { const f = CFDIS.find(c => c.id === id); return f ? `${f.folio}, ${f.concepto}` : id }).join('; ')}</>}.</li>
             <li>Su mensaje al cliente cumplió {intento.cumplidos} de {intento.total} verificaciones de texto (reglas, no IA). Ayuda declarada: {ASIST[intento.asistencia] || intento.asistencia}.</li>
