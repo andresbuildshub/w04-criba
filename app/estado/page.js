@@ -12,7 +12,7 @@ export default async function Estado({ searchParams }) {
       <p className="text-sm uppercase tracking-widest text-amber-300">Estado de su enlace</p>
       <h1 className="text-3xl font-bold">{!c ? 'Este enlace no existe' : c.entregada ? 'Ya entregó' : c.abierta ? (e.ok ? 'Empezó; está en sus 60 minutos' : 'Empezó y no hay entrega registrada') : (e.motivo === 'caducada' ? 'Caducó sin que empezara' : 'Todavía no empieza')}</h1>
       {c && <ul className="space-y-1 text-neutral-300">
-        <li>Despacho: <b>{c.despacho}</b> · creado {horaMX(c.creada)} {!c.abierta && <> · caduca {horaMX(c.expira)} si no empieza. Que el enlace se haya mandado o abierto no cuenta: los 60 minutos empiezan cuando ella toca «Empezar».</>}</li>
+        <li>Nombre que se escribió al abrir la ventana: <b>«{c.despacho}»</b> (lo escribió quien abrió la ventana; Criba no lo comprobó) · creado {horaMX(c.creada)} {!c.abierta && <> · caduca {horaMX(c.expira)} si no empieza. Que el enlace se haya mandado o abierto no cuenta: los 60 minutos empiezan cuando ella toca «Empezar».</>}</li>
         {c.abierta && <li>Empezó{c.entregada ? '' : ' (la hora no se muestra: con la de entrega serían sus minutos)'}.</li>}
         {c.entregada && <li>Entregó dentro de su ventana de 60 minutos. La candidata tiene la constancia y el código; cuando se lo mande, ábralo en <Link href="/verificar" className="underline">verificar</Link>.</li>}
       </ul>}

@@ -50,13 +50,13 @@ if (process.argv.includes('--conv')) (async () => {
   await p.goto(url);
   const est0 = await (await p.request.get(base + '/api/convocar?id=' + j.id)).json(); ok(est0.abierta === null, 'abrir el enlace (GET) NO abre la ventana (semana 16)');
   await p.getByRole('button', { name: /Empezar mis 60 minutos/ }).click(); await p.getByLabel('Marcar F-77812 como mal clasificado').first().waitFor();
-  ok(await p.locator('text=Muestra abierta por Despacho E2E').count() === 1, 'al tocar Empezar, la candidata ve la ventana abierta (60 min)');
+  ok(await p.locator('text=Muestra abierta con un enlace que dice «Despacho E2E»').count() === 1, 'al tocar Empezar, la candidata ve la ventana abierta (60 min)');
   const est = await (await p.request.get(base + '/api/convocar?id=' + j.id)).json(); ok(Boolean(est.abierta) && !est.entregada, 'Empezar abre la ventana');
   for (const f of ['F-77812','R-2201','C-1180','T-9001']) await p.getByLabel(`Marcar ${f} como mal clasificado`).first().check();
   await p.fill('#mensaje', 'Hola Don Julio, revisé las facturas de agosto y encontré cuatro cosas que corregir. La gasolina se pagó en efectivo y así no se deduce; favor de pagar combustible con tarjeta. La comida del restaurante no es deducible al cien por ciento, solo al 8.5. La laptop es un activo fijo, no un gasto; hay que reclasificarla y depreciar. Le pido que me confirme para hacer los ajustes.');
   await p.selectOption('#asistencia', 'consulte_fuentes'); await p.click('text=Calificar mi revisión'); await p.waitForSelector('pre');
   const pre = await p.locator('pre').innerText();
-  ok(/Abierta con el enlace de Despacho E2E/.test(pre) && /SE LE FUE: factura emitida a otro RFC/.test(pre), 'constancia registrada: despacho, sesión única, y cuál se le fue');
+  ok(/Abierta con un enlace que dice «Despacho E2E»/.test(pre) && /SE LE FUE: factura emitida a otro RFC/.test(pre), 'constancia registrada: despacho, sesión única, y cuál se le fue');
   ok(/Marcó de más \(estaba bien\): T-9001/.test(pre), 'constancia nombra el folio marcado de más');
   const cod = (pre.match(/código ([A-Z2-9]{4}-[A-Z2-9]{4})/) || [])[1];
   await p.goto(base + '/verificar?c=' + cod); ok(await p.locator('text=Registrado por Criba').count() === 1, '/verificar?c=CODIGO → "Registrado por Criba"');

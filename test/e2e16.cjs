@@ -50,7 +50,7 @@ async function recorrido(browserType, device, etiqueta, { lenta = false } = {}) 
   await p.click('text=Calificar mi revisión'); await p.waitForSelector('pre', { timeout: 60000 });
   const constancia = await p.locator('pre').first().innerText();
   const cod = (constancia.match(/código ([A-Z2-9]{4}-[A-Z2-9]{4})/) || [])[1];
-  ok(Boolean(cod) && /Abierta con el enlace de/.test(constancia), `entrega registrada con código (${cod})`);
+  ok(Boolean(cod) && /Abierta con un enlace que dice/.test(constancia), `entrega registrada con código (${cod})`);
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'sin scroll horizontal');
   const v = await ctx.newPage(); await v.goto(base + '/verificar?c=' + cod);
   ok(/Registrado por Criba/.test(await v.locator('main').innerText()), '/verificar encuentra el registro');
